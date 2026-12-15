@@ -1060,6 +1060,7 @@ describe("a sign-in through GitHub CLI", () => {
       answer?: () => GitHubCliToken;
       found?: () => string | undefined;
       onFound?: GitHubCli["onFound"];
+      lookAgain?: GitHubCli["lookAgain"];
     } = {},
   ) {
     let clock = 10_000;
@@ -1071,6 +1072,7 @@ describe("a sign-in through GitHub CLI", () => {
         return options.answer?.() ?? { token: CLI_TOKEN };
       },
       ...(options.onFound ? { onFound: options.onFound } : {}),
+      ...(options.lookAgain ? { lookAgain: options.lookAgain } : {}),
     };
     const sent: string[] = [];
     const server: ForgeServer = {
@@ -1153,6 +1155,7 @@ describe("a sign-in through GitHub CLI", () => {
         identityRevision: expect.stringMatching(/^[0-9a-f]{64}$/),
         since: 10_000,
         way: "cli",
+        missingScopes: ["workflow"],
       },
     ]);
     expect(h.changes).toEqual([{ host: "github.com", name: "GitHub", from: "none", to: "ok" }]);
@@ -1287,6 +1290,50 @@ describe("a sign-in through GitHub CLI", () => {
     found = PROGRAM;
     heard?.();
     expect(h.pushed.at(-1)?.githubCli).toBe(true);
+  });
+
+  it("looks for GitHub CLI again when Settings opens", () => {
+    let looks = 0;
+    const h = cliHarness({
+      lookAgain: () => {
+        looks += 1;
+      },
+    });
+    h.service().lookForCli();
+    expect(looks).toBe(1);
+  });
+
+  it("warns of the scopes GitHub CLI's sign-in lacks until Check now finds them, and checks none for a token that reports none", async () => {
+    let scopes: string[] | undefined = ["repo", "admin:org"];
+    const h = cliHarness({
+      whoAmI: async () => ({ state: "ok", login: "octo", status: 200, ...(scopes ? { scopes } : {}) }),
+    });
+    const signIns = h.service();
+    await signIns.signInWithCli("github.com");
+    expect(signIns.view().signIns[0]?.missingScopes).toEqual(["workflow"]);
+    scopes = ["repo", "workflow", "read:org"];
+    const pushes = h.pushed.length;
+    await signIns.checkNow("github.com");
+    expect(signIns.view().signIns[0]?.missingScopes).toBeUndefined();
+    expect(h.pushed.at(-1)?.signIns[0]?.missingScopes).toBeUndefined();
+    expect(h.pushed.length).toBeGreaterThan(pushes);
+    scopes = undefined;
+    await signIns.signInWithCli("github.com");
+    expect(signIns.view().signIns[0]?.missingScopes).toBeUndefined();
+  });
+
+  it("names an organization GitHub said keeps the sign-in out, with only a single sign-on page on the host, until another sign-in", async () => {
+    const h = cliHarness();
+    const signIns = h.service();
+    signIns.orgBlocked("github.com", { org: "acme" });
+    expect(signIns.view().signIns).toEqual([]);
+    await signIns.signInWithCli("github.com");
+    const sso = "https://github.com/orgs/acme/sso?authorization_request=A1";
+    signIns.orgBlocked("github.com", { org: "acme", sso });
+    signIns.orgBlocked("github.com", { org: "globex", sso: "https://evil.example/orgs/globex/sso" });
+    expect(h.pushed.at(-1)?.signIns[0]?.orgBlocks).toEqual([{ org: "acme", sso }, { org: "globex" }]);
+    await signIns.signInWithCli("github.com");
+    expect(signIns.view().signIns[0]?.orgBlocks).toBeUndefined();
   });
 
   it("signs a GitHub Enterprise host in by its address, with its kind and git's user name", async () => {

@@ -1080,8 +1080,10 @@ export class ForgeSignIns {
     if (reading.state === "ok") {
       const scopes = reading.scopes ?? [];
       // A `gh auth refresh` that added scopes clears the row's warning on Check now.
-      if (reading.login !== now.login || !sameScopes(scopes, now.scopes))
+      if (reading.login !== now.login || !sameScopes(scopes, now.scopes)) {
         this.identify(host, { ...now, scopes }, reading.login);
+        this.pushView();
+      }
       return { next: { state: "ok", login: reading.login }, answer };
     }
     this.cliTokens.delete(host);

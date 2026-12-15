@@ -57,3 +57,48 @@ it("leaves a connection's commit identity out of the sign-ins for a view without
   await older.close();
   await current.close();
 });
+
+it("leaves a GitHub sign-in's missing scopes and organization blocks out for a view without the change", async () => {
+  const row = {
+    host: "github.com",
+    name: "GitHub",
+    login: "octo-home",
+    state: "ok" as const,
+    projects: 2,
+    since: 1_000,
+    way: "cli" as const,
+  };
+  const view: ForgesView = {
+    signIns: [
+      {
+        ...row,
+        missingScopes: ["workflow"],
+        orgBlocks: [{ org: "acme", sso: "https://github.com/orgs/acme/sso?authorization_request=A1" }],
+      },
+    ],
+    hosts: [{ host: "github.com", name: "GitHub" }],
+    flow: null,
+    ended: null,
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:forges:list") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const older = await connectClient(grant, { changes: ["forge-commit-identity"] });
+  const current = await connectClient(grant, {
+    changes: ["forge-commit-identity", "github-sign-in-warnings"],
+  });
+  const olderView = forgesViewSchema.extend({
+    signIns: forgeSignInViewSchema.omit({ missingScopes: true, orgBlocks: true }).array(),
+  });
+  expect(olderView.parse(await older.invoke("inf:forges:list", []))).toEqual({
+    ...view,
+    signIns: [row],
+  });
+  expect(await current.invoke("inf:forges:list", [])).toEqual(view);
+  await older.close();
+  await current.close();
+});

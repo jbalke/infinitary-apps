@@ -1,7 +1,7 @@
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { ForgeLocation } from "@core/forge";
-import { GitHubForge } from "@core/forge/providers/github/githubForge";
+import { GitHubForge, type GitHubForgeOptions } from "@core/forge/providers/github/githubForge";
 import { afterEach } from "vitest";
 
 /**
@@ -39,6 +39,7 @@ export async function stub(
   routes: Record<string, Route>,
   sleeps?: number[],
   project?: Pick<ForgeLocation, "owner" | "name" | "source">,
+  onOrgBlocked?: GitHubForgeOptions["onOrgBlocked"],
 ) {
   const seen: Seen[] = [];
   server = createServer((req, res) => {
@@ -80,6 +81,7 @@ export async function stub(
       apiBaseUrl: base,
       // The waits between reads of a background merge's result are recorded, not slept.
       ...(sleeps ? { sleep: async (ms: number) => void sleeps.push(ms) } : {}),
+      ...(onOrgBlocked ? { onOrgBlocked } : {}),
     },
   );
   return { seen, forge, base };

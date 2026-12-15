@@ -160,6 +160,11 @@ export async function startGitHubStub(
   let evidenceHead: string | undefined;
   let workflowReadFailure: { status: number; message: string } | undefined;
   const pullReadFailures = new Map<number, { status: number; message: string }>();
+  let userScopes: string | undefined;
+  const repoReadFailures = new Map<
+    string,
+    { status: number; message: string; headers?: Record<string, string> }
+  >();
   const measurementZip = readFileSync("tests/fixtures/forge/measurement.zip");
   let rejected = false;
   let device: {
@@ -269,8 +274,8 @@ export async function startGitHubStub(
         const enterprise = /^\/api\/v3(?=\/)/.test(url.pathname);
         const method = req.method ?? "GET";
         log.push(`${method} ${url.pathname}`);
-        const send = (status: number, json: unknown) => {
-          res.writeHead(status, { "content-type": "application/json" });
+        const send = (status: number, json: unknown, headers: Record<string, string> = {}) => {
+          res.writeHead(status, { "content-type": "application/json", ...headers });
           res.end(JSON.stringify(json));
         };
         /** GitHub's refusal of a description or a comment past its limit, in its own words. */
@@ -392,7 +397,11 @@ export async function startGitHubStub(
           return;
         }
         if (method === "GET" && path === "/user") {
-          send(200, { login: STUB_LOGIN });
+          send(
+            200,
+            { login: STUB_LOGIN },
+            userScopes === undefined ? {} : { "X-OAuth-Scopes": userScopes },
+          );
           return;
         }
         if (method === "GET" && path === "/user/repos") {
@@ -795,6 +804,11 @@ export async function startGitHubStub(
           const head = headOf?.("topic");
           if (!head || body.sha !== head) send(422, { message: "Unknown topic version" });
           else send(200, { ref: "refs/heads/topic", object: { sha: head } });
+          return;
+        }
+        const readFailure = method === "GET" && rest === "" && repoReadFailures.get(`${owner}/${name}`);
+        if (readFailure) {
+          send(readFailure.status, { message: readFailure.message }, readFailure.headers);
           return;
         }
         if (method === "GET" && rest === "") {
@@ -1451,6 +1465,13 @@ export async function startGitHubStub(
     setPullReadFailure: (number, failure) => {
       if (failure) pullReadFailures.set(number, failure);
       else pullReadFailures.delete(number);
+    },
+    setUserScopes: (scopes) => {
+      userScopes = scopes;
+    },
+    setRepoReadFailure: (fullName, failure) => {
+      if (failure) repoReadFailures.set(fullName, failure);
+      else repoReadFailures.delete(fullName);
     },
     reruns: () => [...reruns],
     cancelledCheckRuns: () => [...cancelledCheckRuns],

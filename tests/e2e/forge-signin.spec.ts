@@ -5,7 +5,13 @@ import { presentationCommitMessage, presentationMarkdown } from "../../src/core/
 import { MERGE_WRITE_REFUSAL } from "../../src/core/forge/apiWriteGuard";
 import { SYNC_CAP_MS } from "../../src/core/jobs/jobManager";
 import { TaskStore } from "../../src/core/storage/taskRecords";
-import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "../../src/shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  FORGE_SECTION_WORDS,
+  forgeCliMissingText,
+  forgeCliProblemText,
+  forgeCliScopesText,
+} from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -452,13 +458,16 @@ test("a crewmate opens its change on GitHub with its own tools, and the captain'
  * own sign-in: it answers `gh auth token --hostname github.com` and logs
  * every call, as the person's own GitHub CLI would answer the app.
  */
-function standInGitHubCli(): { path: string; calls: () => string[] } {
+function standInGitHubCli(signedIn = true): { path: string; calls: () => string[] } {
   const dir = scratchDir("infinitary-github-cli-");
   const log = join(dir, "gh-calls.log");
   const path = join(dir, "gh");
+  const answers = signedIn
+    ? `if [ "$1 $2 $3 $4" = "auth token --hostname github.com" ]; then echo gho_e2e_sign_in; exit 0; fi\n`
+    : "";
   writeFileSync(
     path,
-    `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\nif [ "$1 $2 $3 $4" = "auth token --hostname github.com" ]; then echo gho_e2e_sign_in; exit 0; fi\necho "no oauth token found for $4" >&2\nexit 1\n`,
+    `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\n${answers}echo "no oauth token found for $4" >&2\nexit 1\n`,
     { mode: 0o755 },
   );
   return {
@@ -473,6 +482,7 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
   // already setup on their machine".
   const cli = standInGitHubCli();
   await arrange({ signedIn: false, githubCli: cli.path });
+  github.setUserScopes("repo, workflow, read:org, gist");
   const { page } = launched;
   await openIntegrations(page);
   const forges = section(page);
@@ -494,6 +504,7 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
   await expect(row).toHaveAttribute("data-forge-state", "ok", { timeout: 15_000 });
   await expect(row).toContainText(`GitHub · ${STUB_LOGIN}`);
   await expect(row).toContainText(`${m.settingsForgeDeviceRole()} · ${FORGE_CLI_WORDS.through}`);
+  await expect(row.locator("[data-forge-warnings]")).toHaveCount(0);
   await expect(page.locator("[data-code-step]")).toHaveCount(0);
   await regionShot(row, test.info().outputPath("forge-signin-github-cli-row.png"));
   expect(cli.calls()).toContain("auth token --hostname github.com");
@@ -515,6 +526,62 @@ test("an organization that blocks the app: GitHub CLI's sign-in, chosen under th
   expect(
     git("-C", bare, "rev-list", "--count", `refs/heads/main..refs/heads/${task?.repo?.branch}`),
   ).toBe("1");
+});
+
+test("GitHub CLI not installed: its line under the code is off and says where to install it", async () => {
+  await arrange({ signedIn: false });
+  const { page } = launched;
+  await openIntegrations(page);
+  await page.getByRole("button", { name: "Sign in to GitHub", exact: true }).click();
+  const line = section(page).locator('[data-forge-cli="github.com"]');
+  await expect(line).toContainText(forgeCliMissingText());
+  const use = line.getByRole("button", { name: FORGE_CLI_WORDS.use });
+  await expect(use).toHaveAttribute("aria-disabled", "true");
+  await use.focus();
+  await page.keyboard.press("Enter");
+  await expect(line.locator("[data-forge-cli-problem]")).toBeEmpty();
+  await regionShot(line, test.info().outputPath("forge-signin-github-cli-missing.png"));
+});
+
+test("GitHub CLI holding no sign-in for the host: the line names the command that signs it in", async () => {
+  const cli = standInGitHubCli(false);
+  await arrange({ signedIn: false, githubCli: cli.path });
+  const { page } = launched;
+  await openIntegrations(page);
+  await page.getByRole("button", { name: "Sign in to GitHub", exact: true }).click();
+  const line = section(page).locator('[data-forge-cli="github.com"]');
+  await line.getByRole("button", { name: FORGE_CLI_WORDS.use }).click();
+  await expect(line.locator("[data-forge-cli-problem]")).toHaveText(
+    forgeCliProblemText("none", "github.com"),
+  );
+  await expect(line).toContainText("gh auth login --hostname github.com");
+  await expect(page.locator('[data-forge-row="github.com"]')).toHaveCount(0);
+  await regionShot(line, test.info().outputPath("forge-signin-github-cli-logged-out.png"));
+});
+
+test("GitHub CLI's sign-in lacking scopes: the row names them and the command, until Check now finds none to check", async () => {
+  const cli = standInGitHubCli();
+  await arrange({ signedIn: false, githubCli: cli.path });
+  github.setUserScopes("repo, gist");
+  const { page } = launched;
+  await openIntegrations(page);
+  await page.getByRole("button", { name: "Sign in to GitHub", exact: true }).click();
+  await section(page)
+    .locator('[data-forge-cli="github.com"]')
+    .getByRole("button", { name: FORGE_CLI_WORDS.use })
+    .click();
+  const row = page.locator('[data-forge-row="github.com"]');
+  await expect(row).toHaveAttribute("data-forge-state", "ok", { timeout: 15_000 });
+  await expect(row.locator("[data-forge-missing-scopes]")).toHaveText(
+    forgeCliScopesText("github.com", ["workflow", "read:org"]),
+  );
+  await expect(row).toContainText("gh auth refresh --hostname github.com -s workflow,read:org");
+  await regionShot(row, test.info().outputPath("forge-signin-github-cli-missing-scopes.png"));
+  github.setUserScopes(undefined);
+  await row.getByRole("button", { name: m.settingsIntegrationsActionsLabel({ name: "GitHub" }) }).click();
+  await page.getByRole("menuitem", { name: m.settingsIntegrationsCheckNow() }).click();
+  await expect(row.locator("[data-forge-warnings]")).toHaveCount(0);
+  await expect(row).toHaveAttribute("data-forge-state", "ok");
 });
 
 test("a crewmate cannot merge or move the default branch through raw GitHub writes", async () => {

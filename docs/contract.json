@@ -27886,6 +27886,37 @@
                                 "type": "string",
                                 "const": "cli"
                               },
+                              "missingScopes": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                }
+                              },
+                              "orgBlocks": {
+                                "maxItems": 4,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "org": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 39
+                                    },
+                                    "sso": {
+                                      "type": "string",
+                                      "maxLength": 2048,
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "org"
+                                  ]
+                                }
+                              },
                               "server": {
                                 "type": "object",
                                 "properties": {
@@ -53394,6 +53425,37 @@
                   "enum": [
                     "cli"
                   ]
+                },
+                "missingScopes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "orgBlocks": {
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 39
+                      },
+                      "sso": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "org"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -54165,6 +54227,37 @@
                   "enum": [
                     "cli"
                   ]
+                },
+                "missingScopes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "orgBlocks": {
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 39
+                      },
+                      "sso": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "org"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -54505,6 +54598,37 @@
                   "enum": [
                     "cli"
                   ]
+                },
+                "missingScopes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "orgBlocks": {
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 39
+                      },
+                      "sso": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "org"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -54811,6 +54935,37 @@
                   "enum": [
                     "cli"
                   ]
+                },
+                "missingScopes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "orgBlocks": {
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 39
+                      },
+                      "sso": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "org"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -155771,6 +155926,38 @@
                           "type": "string",
                           "const": "cli"
                         },
+                        "missingScopes": {
+                          "maxItems": 8,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          }
+                        },
+                        "orgBlocks": {
+                          "maxItems": 4,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "org": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 39
+                              },
+                              "sso": {
+                                "type": "string",
+                                "maxLength": 2048,
+                                "format": "uri"
+                              }
+                            },
+                            "required": [
+                              "org"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "server": {
                           "type": "object",
                           "properties": {
@@ -172058,6 +172245,37 @@
                   "enum": [
                     "cli"
                   ]
+                },
+                "missingScopes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  }
+                },
+                "orgBlocks": {
+                  "maxItems": 4,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "org": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 39
+                      },
+                      "sso": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "org"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -176623,6 +176841,37 @@
                                 "type": "string",
                                 "const": "cli"
                               },
+                              "missingScopes": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                }
+                              },
+                              "orgBlocks": {
+                                "maxItems": 4,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "org": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 39
+                                    },
+                                    "sso": {
+                                      "type": "string",
+                                      "maxLength": 2048,
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "org"
+                                  ]
+                                }
+                              },
                               "server": {
                                 "type": "object",
                                 "properties": {
@@ -179094,6 +179343,38 @@
                               "way": {
                                 "type": "string",
                                 "const": "cli"
+                              },
+                              "missingScopes": {
+                                "maxItems": 8,
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 64
+                                }
+                              },
+                              "orgBlocks": {
+                                "maxItems": 4,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "org": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 39
+                                    },
+                                    "sso": {
+                                      "type": "string",
+                                      "maxLength": 2048,
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "org"
+                                  ],
+                                  "additionalProperties": false
+                                }
                               },
                               "server": {
                                 "type": "object",
@@ -184803,6 +185084,38 @@
                       "way": {
                         "type": "string",
                         "const": "cli"
+                      },
+                      "missingScopes": {
+                        "maxItems": 8,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        }
+                      },
+                      "orgBlocks": {
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "org": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 39
+                            },
+                            "sso": {
+                              "type": "string",
+                              "maxLength": 2048,
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "org"
+                          ],
+                          "additionalProperties": false
+                        }
                       },
                       "server": {
                         "type": "object",

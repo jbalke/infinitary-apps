@@ -237,6 +237,16 @@ export type GitHubStub = {
     number: number,
     failure: { status: number; message: string } | undefined,
   ) => void;
+  /** The scopes `/user` names in `X-OAuth-Scopes`, as a classic token's answer does; undefined names none. */
+  setUserScopes: (scopes: string | undefined) => void;
+  /**
+   * GitHub refuses to read repository `owner/name` with this answer, its
+   * headers included, until it is cleared (undefined).
+   */
+  setRepoReadFailure: (
+    fullName: string,
+    failure: { status: number; message: string; headers?: Record<string, string> } | undefined,
+  ) => void;
   /** Every failed-job rerun GitHub accepted, `POST /path`, in order. */
   reruns: () => string[];
   /** Every check run's workflow run (`setChecks` `run`) the app cancelled, in order. */

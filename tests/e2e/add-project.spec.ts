@@ -9,12 +9,13 @@ import {
   newProjectWords,
   TASK_KEY_WORDS,
 } from "../../src/renderer/src/settings/addProjectWords";
+import { forgeOrgBlockText } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
-import { redirectGitClone } from "./homeFixtures";
+import { redirectGitClone, redirectGitClones } from "./homeFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { projectLine, projectSettings } from "./projects";
 import { promptInput } from "./prompt";
@@ -228,6 +229,78 @@ test("lists and adds GitHub repos using the app sign-in, filters and marks added
     await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
     await add.getByLabel("Find a repo").fill("field");
     await expect(add.getByText("added", { exact: true })).toBeVisible();
+  } finally {
+    await launched.close();
+    await github.close();
+  }
+});
+
+test("a GitHub organization that keeps the app's sign-in out is named, with single sign-on's page, and a missing repo stays not found", async () => {
+  const home = scratchDir("infinitary-add-blocked-home-");
+  const userDataDir = scratchDir("infinitary-add-blocked-data-");
+  const nowhere = join(scratchDir("infinitary-add-blocked-source-"), "absent");
+  const sso = "https://github.com/orgs/initech/sso?authorization_request=E2E";
+  redirectGitClones(
+    home,
+    ["acme/lab", "initech/core", "octo/gone"].map((fullName) => ({
+      origin: `https://github.com/${fullName}.git`,
+      local: join(nowhere, fullName),
+    })),
+  );
+  seedGitHubSignIn(userDataDir);
+  const github = await startGitHubStub();
+  github.setRepoReadFailure("acme/lab", {
+    status: 403,
+    message:
+      "Although you appear to have the correct authorization credentials, the `acme` organization has enabled OAuth App access restrictions, meaning that data access to third-parties is limited.",
+  });
+  github.setRepoReadFailure("initech/core", {
+    status: 403,
+    message: "Resource protected by organization SAML enforcement.",
+    headers: { "X-GitHub-SSO": `required; url=${sso}` },
+  });
+  github.setRepoReadFailure("octo/gone", { status: 404, message: "Not Found" });
+  const launched = await launchApp({
+    homeDir: home,
+    userDataDir,
+    withMockProvider: true,
+    env: { ...github.env, GIT_CONFIG_GLOBAL: join(home, ".gitconfig"), GIT_CONFIG_NOSYSTEM: "1" },
+  });
+  try {
+    const { page } = launched;
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    const add = page.locator("[data-add-project]");
+    await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
+    const paste = async (fullName: string) => {
+      const link = add.getByLabel("Paste a GitHub link");
+      await link.fill(`https://github.com/${fullName}`);
+      await link.press("Enter");
+    };
+    await paste("acme/lab");
+    await expect(add.getByRole("status")).toHaveText(
+      forgeOrgBlockText({ org: "acme" }, { cli: false, at: true }),
+    );
+    if (evidence) await add.screenshot({ path: join(evidence, "github-org-restricted.png") });
+    await paste("initech/core");
+    await expect(add.getByRole("status")).toHaveText(
+      forgeOrgBlockText({ org: "initech", sso }, { cli: false, at: true }),
+    );
+    await paste("octo/gone");
+    await expect(add.getByRole("status")).not.toHaveText("");
+    await expect(add.getByRole("status")).not.toContainText("organization");
+    await page.getByRole("tab", { name: "Integrations", exact: true }).click();
+    const row = page.locator('[data-forge-row="github.com"]');
+    await expect(row.locator('[data-forge-org-block="acme"]')).toHaveText(
+      forgeOrgBlockText({ org: "acme" }, { cli: false }),
+    );
+    const single = row.locator('[data-forge-org-block="initech"]');
+    await expect(single).toContainText(forgeOrgBlockText({ org: "initech", sso }, { cli: false }));
+    await expect(
+      single.getByRole("button", { name: m.settingsForgeOrgSsoAuthorize() }),
+    ).toBeVisible();
+    await expect(row.locator("[data-forge-org-block]")).toHaveCount(2);
+    if (evidence) await row.screenshot({ path: join(evidence, "github-org-blocks-row.png") });
   } finally {
     await launched.close();
     await github.close();

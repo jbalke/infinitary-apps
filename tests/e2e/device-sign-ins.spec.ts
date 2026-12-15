@@ -24,7 +24,9 @@ import { SIGN_IN_KINDS } from "../../src/shared/forgeKinds";
 import {
   FORGE_CLI_WORDS,
   FORGE_SECTION_WORDS,
+  forgeCliMissingText,
   forgeCliOffer,
+  forgeCliScopesText,
   forgeKeyProblemText,
   GITHUB_ENTERPRISE,
 } from "../../src/shared/forges";
@@ -1077,6 +1079,7 @@ function standInGitHubCli(): { path: string; calls: () => string[] } {
 // already authenticated cli".
 test("a computer signs in to GitHub through its own GitHub CLI from Settings -> Integrations here", async () => {
   github = await startGitHubStub();
+  github.setUserScopes("repo, read:org");
   const cli = standInGitHubCli();
   const { app, page, deviceId, dataDir } = await homeAndComputer({ github, githubCli: cli.path });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -1103,6 +1106,9 @@ test("a computer signs in to GitHub through its own GitHub CLI from Settings -> 
     page.locator(`[data-forge-group="${deviceId}"] [data-forge-group-label]`),
   ).toHaveText(PLACE.label);
   await expect(row).toContainText(`${DEVICE_FORGE_WORDS.deviceRole} · ${FORGE_CLI_WORDS.through}`);
+  await expect(row.locator("[data-forge-missing-scopes]")).toHaveText(
+    forgeCliScopesText("github.com", ["workflow"]),
+  );
   await expect(aside).toHaveCount(0);
   await expect(line).toHaveCount(0);
   await regionShot(row, test.info().outputPath("computer-github-cli-row.png"));
@@ -1118,6 +1124,22 @@ test("a computer signs in to GitHub through its own GitHub CLI from Settings -> 
   expect(
     savedText(app.userDataDir).filter(({ text }) => text.includes(COMPUTER_GITHUB_CLI)),
   ).toEqual([]);
+});
+
+test("a computer without GitHub CLI: its GitHub sign-in's line is off and says where to install it there", async () => {
+  github = await startGitHubStub();
+  const { page, deviceId } = await homeAndComputer({ github });
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("tab", { name: INTEGRATIONS_WORDS.title, exact: true }).click();
+  const row = page.locator(`[data-device-forge-row="${deviceId}"]`);
+  await row.getByRole("button", { name: "Sign in", exact: true }).click();
+  const line = page.locator(`[data-device-forge-cli="${deviceId}"]`);
+  await expect(line).toContainText(forgeCliMissingText(PLACE.where));
+  await expect(line.getByRole("button", { name: FORGE_CLI_WORDS.use })).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  );
+  await regionShot(line, test.info().outputPath("computer-github-cli-missing.png"));
 });
 
 test("a custom API added on a computer is kept there and its model can be placed", async () => {
