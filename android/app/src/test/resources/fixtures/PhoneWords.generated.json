@@ -4404,6 +4404,7 @@
   {"said":{"m":"settingsForgeCliMissingScopes","a":{"command":"‹command›","scopes":"‹scopes›"}},"words":"GitHub CLI's sign-in lacks ‹scopes›. Run ‹command›, then choose Check now."},
   {"said":{"m":"settingsForgeCliNotInstalled","a":{"url":"‹url›"}},"words":"GitHub CLI is not installed. Install it from ‹url›"},
   {"said":{"m":"settingsForgeCliNotInstalledOn","a":{"url":"‹url›","where":"‹where›"}},"words":"GitHub CLI is not installed ‹where›. Install it from ‹url›"},
+  {"said":{"m":"settingsForgeCliSignInAgain","a":{"command":"‹command›"}},"words":"Sign in to GitHub CLI again with ‹command›, then Check now."},
   {"said":{"m":"settingsForgeCliSignInFirst","a":{"command":"‹command›","host":"‹host›"}},"words":"GitHub CLI is not signed in to ‹host›. Run ‹command›, then try again."},
   {"said":{"m":"settingsForgeCodeExpired"},"words":"The code expired."},
   {"said":{"m":"settingsForgeCommitChange"},"words":"Change"},

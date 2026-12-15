@@ -916,6 +916,7 @@
   "settingsForgeCliMissingScopes": "Der Anmeldung von GitHub CLI fehlt {scopes}. Führ {command} aus und wähl dann „Jetzt prüfen“.",
   "settingsForgeCliNotInstalled": "GitHub CLI ist nicht installiert. Installier es über {url}",
   "settingsForgeCliNotInstalledOn": "GitHub CLI ist {where} nicht installiert. Installier es über {url}",
+  "settingsForgeCliSignInAgain": "Melde GitHub CLI mit {command} erneut an und wähl dann Jetzt prüfen.",
   "settingsForgeCliSignInFirst": "GitHub CLI ist nicht bei {host} angemeldet. Führ {command} aus und versuch es dann erneut.",
   "settingsForgeCodeExpired": "Der Code ist abgelaufen.",
   "settingsForgeCommitChange": "Ändern",

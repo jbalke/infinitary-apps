@@ -5126,6 +5126,7 @@
 "settingsForgeCliMissingScopes" = "GitHub CLI's sign-in lacks %2$@. Run %1$@, then choose Check now.";
 "settingsForgeCliNotInstalled" = "GitHub CLI is not installed. Install it from %1$@";
 "settingsForgeCliNotInstalledOn" = "GitHub CLI is not installed %2$@. Install it from %1$@";
+"settingsForgeCliSignInAgain" = "Sign in to GitHub CLI again with %1$@, then Check now.";
 "settingsForgeCliSignInFirst" = "GitHub CLI is not signed in to %2$@. Run %1$@, then try again.";
 "settingsForgeCodeExpired" = "The code expired.";
 "settingsForgeCommitChange" = "Change";

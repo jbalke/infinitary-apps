@@ -5126,6 +5126,7 @@
 "settingsForgeCliMissingScopes" = "GitHub CLI 的登录缺少 %2$@。请运行 %1$@，然后选择“立即检查”。";
 "settingsForgeCliNotInstalled" = "未安装 GitHub CLI。请从 %1$@ 安装";
 "settingsForgeCliNotInstalledOn" = "%2$@未安装 GitHub CLI。请从 %1$@ 安装";
+"settingsForgeCliSignInAgain" = "请运行 %1$@ 重新登录 GitHub CLI，然后选择“立即检查”。";
 "settingsForgeCliSignInFirst" = "GitHub CLI 未登录 %2$@。请运行 %1$@，然后重试。";
 "settingsForgeCodeExpired" = "代码已过期。";
 "settingsForgeCommitChange" = "更改";

@@ -1327,7 +1327,7 @@ describe("a sign-in through GitHub CLI", () => {
     expect(signIns.view().signIns[0]?.missingScopes).toBeUndefined();
   });
 
-  it("names an organization GitHub said keeps the sign-in out, with only a single sign-on page on the host, until another sign-in", async () => {
+  it("names an organization GitHub said keeps the sign-in out, with only a single sign-on page on the host, until Check now or another sign-in", async () => {
     const h = cliHarness();
     const signIns = h.service();
     signIns.orgBlocked("github.com", { org: "acme" });
@@ -1343,6 +1343,9 @@ describe("a sign-in through GitHub CLI", () => {
       { org: "acme", sso },
       { org: "globex" },
     ]);
+    await signIns.checkNow("github.com");
+    expect(signIns.view().signIns[0]?.orgBlocks).toBeUndefined();
+    signIns.orgBlocked("github.com", { org: "acme" });
     await signIns.signInWithCli("github.com");
     expect(signIns.view().signIns[0]?.orgBlocks).toBeUndefined();
   });

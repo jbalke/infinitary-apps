@@ -6769,6 +6769,7 @@
     <string name="settingsForgeCliMissingScopes">ينقص تسجيلَ دخول GitHub CLI %2$s. شغّل %1$s، ثم اختر «التحقق الآن».</string>
     <string name="settingsForgeCliNotInstalled">GitHub CLI غير مثبّت. ثبّته من %1$s</string>
     <string name="settingsForgeCliNotInstalledOn">GitHub CLI غير مثبّت %2$s. ثبّته من %1$s</string>
+    <string name="settingsForgeCliSignInAgain">سجّل الدخول إلى GitHub CLI مجددًا باستخدام %1$s، ثم اختر التحقق الآن.</string>
     <string name="settingsForgeCliSignInFirst">لم يسجّل GitHub CLI الدخول إلى %2$s. شغّل %1$s، ثم حاول مجددًا.</string>
     <string name="settingsForgeCodeExpired">انتهت صلاحية الرمز.</string>
     <string name="settingsForgeCommitChange">تغيير</string>

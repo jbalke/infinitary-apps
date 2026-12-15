@@ -1,5 +1,10 @@
 import { changeRequestHostAt } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS, type ForgeSignInView } from "@shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  FORGE_SECTION_WORDS,
+  type ForgeSignInView,
+  forgeCliReauthText,
+} from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -96,7 +101,7 @@ function integrationRowView(
       badge: m.settingsIntegrationsSignedIn(),
       problem: row.reauth
         ? way === "cli"
-          ? FORGE_CLI_WORDS.reauth
+          ? forgeCliReauthText(integration.host ?? INTEGRATIONS_SIGN_IN_HOST)
           : FORGE_SECTION_WORDS.reauth
         : null,
     };

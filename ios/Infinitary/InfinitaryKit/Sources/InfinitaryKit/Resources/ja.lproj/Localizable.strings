@@ -5126,6 +5126,7 @@
 "settingsForgeCliMissingScopes" = "GitHub CLI のサインインに %2$@ がありません。%1$@ を実行してから、「今すぐ確認」を選んでください。";
 "settingsForgeCliNotInstalled" = "GitHub CLI がインストールされていません。%1$@ からインストールしてください";
 "settingsForgeCliNotInstalledOn" = "GitHub CLI が%2$@インストールされていません。%1$@ からインストールしてください";
+"settingsForgeCliSignInAgain" = "%1$@ を実行して GitHub CLI にもう一度サインインしてから、「今すぐ確認」を選んでください。";
 "settingsForgeCliSignInFirst" = "GitHub CLI が %2$@ にサインインしていません。%1$@ を実行してから、もう一度お試しください。";
 "settingsForgeCodeExpired" = "コードの期限が切れました。";
 "settingsForgeCommitChange" = "変更";

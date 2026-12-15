@@ -347,7 +347,6 @@ export const FORGE_CLI_WORDS = {
     return m.settingsIntegrationsThroughCli();
   },
   checking: "Asking GitHub CLI...",
-  reauth: "Sign in to GitHub CLI again, then Check now.",
   failed: "Could not ask GitHub CLI. Try again.",
 } as const;
 
@@ -387,6 +386,11 @@ export function forgeCliProblemText(
     case "failed":
       return FORGE_CLI_WORDS.failed;
   }
+}
+
+/** A row whose GitHub CLI sign-in stopped working: the command that signs it in again. */
+export function forgeCliReauthText(host: string): string {
+  return m.settingsForgeCliSignInAgain({ command: `gh auth login --hostname ${host}` });
 }
 
 /** GitHub CLI's own page, where a person installs it. */

@@ -976,6 +976,7 @@
   "settingsForgeCliMissingScopes": "ينقص تسجيلَ دخول GitHub CLI {scopes}. شغّل {command}، ثم اختر «التحقق الآن».",
   "settingsForgeCliNotInstalled": "GitHub CLI غير مثبّت. ثبّته من {url}",
   "settingsForgeCliNotInstalledOn": "GitHub CLI غير مثبّت {where}. ثبّته من {url}",
+  "settingsForgeCliSignInAgain": "سجّل الدخول إلى GitHub CLI مجددًا باستخدام {command}، ثم اختر التحقق الآن.",
   "settingsForgeCliSignInFirst": "لم يسجّل GitHub CLI الدخول إلى {host}. شغّل {command}، ثم حاول مجددًا.",
   "settingsForgeCodeExpired": "انتهت صلاحية الرمز.",
   "settingsForgeCommitChange": "تغيير",

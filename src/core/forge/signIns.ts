@@ -963,6 +963,8 @@ export class ForgeSignIns {
 
   /** Ask one host now, as the tick would (the integration's Check now). */
   checkNow(host: string): Promise<void> {
+    // An organization authorized since GitHub refused is forgotten; the next refusal names it again.
+    if (this.orgBlocks.delete(host)) this.pushView();
     return this.checkHost(host);
   }
 

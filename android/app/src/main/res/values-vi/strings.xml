@@ -5744,6 +5744,7 @@
     <string name="settingsForgeCliMissingScopes">Đăng nhập của GitHub CLI thiếu %2$s. Hãy chạy %1$s rồi chọn Kiểm tra ngay.</string>
     <string name="settingsForgeCliNotInstalled">Chưa cài GitHub CLI. Hãy cài từ %1$s</string>
     <string name="settingsForgeCliNotInstalledOn">Chưa cài GitHub CLI %2$s. Hãy cài từ %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Hãy đăng nhập lại GitHub CLI bằng %1$s, rồi chọn Kiểm tra ngay.</string>
     <string name="settingsForgeCliSignInFirst">GitHub CLI chưa đăng nhập vào %2$s. Hãy chạy %1$s rồi thử lại.</string>
     <string name="settingsForgeCodeExpired">Mã đã hết hạn.</string>
     <string name="settingsForgeCommitChange">Đổi</string>

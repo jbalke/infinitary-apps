@@ -5126,6 +5126,7 @@
 "settingsForgeCliMissingScopes" = "Al inicio de sesión de GitHub CLI le falta %2$@. Ejecuta %1$@ y luego elige Comprobar ahora.";
 "settingsForgeCliNotInstalled" = "GitHub CLI no está instalado. Instálalo desde %1$@";
 "settingsForgeCliNotInstalledOn" = "GitHub CLI no está instalado %2$@. Instálalo desde %1$@";
+"settingsForgeCliSignInAgain" = "Vuelve a iniciar sesión en GitHub CLI con %1$@ y elige Comprobar ahora.";
 "settingsForgeCliSignInFirst" = "GitHub CLI no tiene sesión iniciada en %2$@. Ejecuta %1$@ y vuelve a intentarlo.";
 "settingsForgeCodeExpired" = "El código caducó.";
 "settingsForgeCommitChange" = "Cambiar";

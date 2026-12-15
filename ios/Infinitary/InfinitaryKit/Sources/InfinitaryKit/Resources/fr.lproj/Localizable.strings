@@ -5126,6 +5126,7 @@
 "settingsForgeCliMissingScopes" = "Il manque %2$@ à la connexion de GitHub CLI. Exécutez %1$@, puis choisissez Vérifier maintenant.";
 "settingsForgeCliNotInstalled" = "GitHub CLI n’est pas installé. Installez-le depuis %1$@";
 "settingsForgeCliNotInstalledOn" = "GitHub CLI n’est pas installé %2$@. Installez-le depuis %1$@";
+"settingsForgeCliSignInAgain" = "Reconnectez GitHub CLI avec %1$@, puis choisissez Vérifier maintenant.";
 "settingsForgeCliSignInFirst" = "GitHub CLI n’est pas connecté à %2$@. Exécutez %1$@, puis réessayez.";
 "settingsForgeCodeExpired" = "Le code a expiré.";
 "settingsForgeCommitChange" = "Modifier";

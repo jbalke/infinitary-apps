@@ -5949,6 +5949,7 @@
     <string name="settingsForgeCliMissingScopes">GitHub CLI\'s sign-in lacks %2$s. Run %1$s, then choose Check now.</string>
     <string name="settingsForgeCliNotInstalled">GitHub CLI is not installed. Install it from %1$s</string>
     <string name="settingsForgeCliNotInstalledOn">GitHub CLI is not installed %2$s. Install it from %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Sign in to GitHub CLI again with %1$s, then Check now.</string>
     <string name="settingsForgeCliSignInFirst">GitHub CLI is not signed in to %2$s. Run %1$s, then try again.</string>
     <string name="settingsForgeCodeExpired">The code expired.</string>
     <string name="settingsForgeCommitChange">Change</string>

@@ -1,7 +1,12 @@
 import { awayWord } from "@shared/devices";
 import { kindByName } from "@shared/forge";
 import { keyFormStartHost } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, type ForgeServerView, forgeCliProblemText } from "@shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  type ForgeServerView,
+  forgeCliProblemText,
+  forgeCliReauthText,
+} from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import type { ComputerForges, DeviceSignInFlow, DeviceSignIns } from "@shared/signIns";
 import {
@@ -449,7 +454,7 @@ function DeviceForgeRowLine({
           {row.signIn &&
             (view.reauth ? (
               <span className="fm-forges-state" data-tone="danger">
-                {cli ? FORGE_CLI_WORDS.reauth : m.settingsForgeSignInAgainSay()}
+                {cli ? forgeCliReauthText(row.host) : m.settingsForgeSignInAgainSay()}
               </span>
             ) : (
               <Badge tone="ok">{m.settingsForgeSignedIn()}</Badge>

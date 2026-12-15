@@ -5744,6 +5744,7 @@
     <string name="settingsForgeCliMissingScopes">GitHub CLI 的登入缺少 %2$s。請執行 %1$s，然後選擇「立即檢查」。</string>
     <string name="settingsForgeCliNotInstalled">尚未安裝 GitHub CLI。請從 %1$s 安裝</string>
     <string name="settingsForgeCliNotInstalledOn">%2$s尚未安裝 GitHub CLI。請從 %1$s 安裝</string>
+    <string name="settingsForgeCliSignInAgain">請執行 %1$s 重新登入 GitHub CLI，然後選擇「立即檢查」。</string>
     <string name="settingsForgeCliSignInFirst">GitHub CLI 尚未登入 %2$s。請執行 %1$s，然後再試一次。</string>
     <string name="settingsForgeCodeExpired">代碼已過期。</string>
     <string name="settingsForgeCommitChange">變更</string>

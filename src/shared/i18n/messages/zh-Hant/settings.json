@@ -901,6 +901,7 @@
   "settingsForgeCliMissingScopes": "GitHub CLI 的登入缺少 {scopes}。請執行 {command}，然後選擇「立即檢查」。",
   "settingsForgeCliNotInstalled": "尚未安裝 GitHub CLI。請從 {url} 安裝",
   "settingsForgeCliNotInstalledOn": "{where}尚未安裝 GitHub CLI。請從 {url} 安裝",
+  "settingsForgeCliSignInAgain": "請執行 {command} 重新登入 GitHub CLI，然後選擇「立即檢查」。",
   "settingsForgeCliSignInFirst": "GitHub CLI 尚未登入 {host}。請執行 {command}，然後再試一次。",
   "settingsForgeCodeExpired": "代碼已過期。",
   "settingsForgeCommitChange": "變更",

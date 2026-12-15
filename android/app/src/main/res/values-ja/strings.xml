@@ -5744,6 +5744,7 @@
     <string name="settingsForgeCliMissingScopes">GitHub CLI のサインインに %2$s がありません。%1$s を実行してから、「今すぐ確認」を選んでください。</string>
     <string name="settingsForgeCliNotInstalled">GitHub CLI がインストールされていません。%1$s からインストールしてください</string>
     <string name="settingsForgeCliNotInstalledOn">GitHub CLI が%2$sインストールされていません。%1$s からインストールしてください</string>
+    <string name="settingsForgeCliSignInAgain">%1$s を実行して GitHub CLI にもう一度サインインしてから、「今すぐ確認」を選んでください。</string>
     <string name="settingsForgeCliSignInFirst">GitHub CLI が %2$s にサインインしていません。%1$s を実行してから、もう一度お試しください。</string>
     <string name="settingsForgeCodeExpired">コードの期限が切れました。</string>
     <string name="settingsForgeCommitChange">変更</string>

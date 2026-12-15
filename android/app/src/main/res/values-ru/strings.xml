@@ -6359,6 +6359,7 @@
     <string name="settingsForgeCliMissingScopes">Во входе GitHub CLI не хватает %2$s. Выполните %1$s, затем выберите «Проверить сейчас».</string>
     <string name="settingsForgeCliNotInstalled">GitHub CLI не установлен. Установите его с %1$s</string>
     <string name="settingsForgeCliNotInstalledOn">GitHub CLI не установлен %2$s. Установите его с %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Снова войдите в GitHub CLI командой %1$s, затем выберите «Проверить сейчас».</string>
     <string name="settingsForgeCliSignInFirst">GitHub CLI не выполнил вход в %2$s. Выполните %1$s и попробуйте снова.</string>
     <string name="settingsForgeCodeExpired">Срок действия кода истёк.</string>
     <string name="settingsForgeCommitChange">Изменить</string>

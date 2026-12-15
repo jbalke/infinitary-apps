@@ -5336,6 +5336,7 @@ public enum PhoneMessages {
     public static func `settingsForgeCliMissingScopes`(`command`: String, `scopes`: String) -> String { PhoneWords.format("settingsForgeCliMissingScopes", [`command`, `scopes`]) }
     public static func `settingsForgeCliNotInstalled`(`url`: String) -> String { PhoneWords.format("settingsForgeCliNotInstalled", [`url`]) }
     public static func `settingsForgeCliNotInstalledOn`(`url`: String, `where`: String) -> String { PhoneWords.format("settingsForgeCliNotInstalledOn", [`url`, `where`]) }
+    public static func `settingsForgeCliSignInAgain`(`command`: String) -> String { PhoneWords.format("settingsForgeCliSignInAgain", [`command`]) }
     public static func `settingsForgeCliSignInFirst`(`command`: String, `host`: String) -> String { PhoneWords.format("settingsForgeCliSignInFirst", [`command`, `host`]) }
     public static func `settingsForgeCodeExpired`() -> String { PhoneWords.format("settingsForgeCodeExpired", []) }
     public static func `settingsForgeCommitChange`() -> String { PhoneWords.format("settingsForgeCommitChange", []) }
@@ -12925,6 +12926,7 @@ extension PhoneWords {
         "settingsForgeCliMissingScopes": ["command", "scopes"],
         "settingsForgeCliNotInstalled": ["url"],
         "settingsForgeCliNotInstalledOn": ["url", "where"],
+        "settingsForgeCliSignInAgain": ["command"],
         "settingsForgeCliSignInFirst": ["command", "host"],
         "settingsForgeCodeExpired": [],
         "settingsForgeCommitChange": [],

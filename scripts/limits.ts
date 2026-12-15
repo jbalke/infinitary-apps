@@ -58,12 +58,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.
-  // A sign-in row travels in the forge view, which crosses the connection whole.
-  "src/shared/forges.ts": {
-    FORGE_ORG_BLOCKS_MAX: physical(
-      "the row names the four organizations GitHub named last; an earlier one is named again the next time GitHub refuses a read for it",
-    ),
-  },
   "src/shared/hooks.ts": {
     // The approved personal hooks plan caps a hook's time limit at 10 minutes.
     HOOK_TIMEOUT_MAX_SECONDS: {
@@ -1352,6 +1346,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
 export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
+  },
+  "src/shared/forges.ts": {
+    FORGE_ORG_BLOCKS_MAX:
+      "the row names the 4 organizations GitHub named last; an earlier one is named again at its next refusal",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",

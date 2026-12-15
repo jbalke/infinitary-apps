@@ -931,6 +931,7 @@
   "settingsForgeCliMissingScopes": "Al inicio de sesión de GitHub CLI le falta {scopes}. Ejecuta {command} y luego elige Comprobar ahora.",
   "settingsForgeCliNotInstalled": "GitHub CLI no está instalado. Instálalo desde {url}",
   "settingsForgeCliNotInstalledOn": "GitHub CLI no está instalado {where}. Instálalo desde {url}",
+  "settingsForgeCliSignInAgain": "Vuelve a iniciar sesión en GitHub CLI con {command} y elige Comprobar ahora.",
   "settingsForgeCliSignInFirst": "GitHub CLI no tiene sesión iniciada en {host}. Ejecuta {command} y vuelve a intentarlo.",
   "settingsForgeCodeExpired": "El código caducó.",
   "settingsForgeCommitChange": "Cambiar",

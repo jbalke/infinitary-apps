@@ -143079,6 +143079,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `GitHub CLI is not installed ${where}. Install it from ${url}`;
   }
+  function settingsForgeCliSignInAgain(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل الدخول إلى GitHub CLI مجددًا باستخدام ${command}، ثم اختر التحقق الآن.`;
+      case "de":
+        return `Melde GitHub CLI mit ${command} erneut an und wähl dann Jetzt prüfen.`;
+      case "es":
+        return `Vuelve a iniciar sesión en GitHub CLI con ${command} y elige Comprobar ahora.`;
+      case "fr":
+        return `Reconnectez GitHub CLI avec ${command}, puis choisissez Vérifier maintenant.`;
+      case "ja":
+        return `${command} を実行して GitHub CLI にもう一度サインインしてから、「今すぐ確認」を選んでください。`;
+      case "ko":
+        return `${command}을(를) 실행해 GitHub CLI에 다시 로그인한 다음 지금 확인을 선택하세요.`;
+      case "pt-BR":
+        return `Faça login de novo no GitHub CLI com ${command} e escolha Verificar agora.`;
+      case "ru":
+        return `Снова войдите в GitHub CLI командой ${command}, затем выберите «Проверить сейчас».`;
+      case "vi":
+        return `Hãy đăng nhập lại GitHub CLI bằng ${command}, rồi chọn Kiểm tra ngay.`;
+      case "zh-Hans":
+        return `请运行 ${command} 重新登录 GitHub CLI，然后选择“立即检查”。`;
+      case "zh-Hant":
+        return `請執行 ${command} 重新登入 GitHub CLI，然後選擇「立即檢查」。`;
+      case "en-XA":
+        return `[Šîĝñ îñ ţö ĜîţĤûƀ ÇĻÎ áĝáîñ ŵîţĥ ${command}, ţĥéñ Çĥéçķ ñöŵ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in to GitHub CLI again with ‬${command}‮, then Check now.‬`;
+    }
+    return `Sign in to GitHub CLI again with ${command}, then Check now.`;
+  }
   function settingsForgeCliSignInFirst(input2) {
     const command = input2.command;
     const host = input2.host;
@@ -221693,6 +221725,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeCliMissingScopes,
     settingsForgeCliNotInstalled,
     settingsForgeCliNotInstalledOn,
+    settingsForgeCliSignInAgain,
     settingsForgeCliSignInFirst,
     settingsForgeCodeExpired,
     settingsForgeCommitChange,
@@ -227962,6 +227995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeCliMissingScopes": ["command", "scopes"],
     "settingsForgeCliNotInstalled": ["url"],
     "settingsForgeCliNotInstalledOn": ["url", "where"],
+    "settingsForgeCliSignInAgain": ["command"],
     "settingsForgeCliSignInFirst": ["command", "host"],
     "settingsForgeCodeExpired": [],
     "settingsForgeCommitChange": [],

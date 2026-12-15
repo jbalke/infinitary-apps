@@ -901,6 +901,7 @@
   "settingsForgeCliMissingScopes": "Đăng nhập của GitHub CLI thiếu {scopes}. Hãy chạy {command} rồi chọn Kiểm tra ngay.",
   "settingsForgeCliNotInstalled": "Chưa cài GitHub CLI. Hãy cài từ {url}",
   "settingsForgeCliNotInstalledOn": "Chưa cài GitHub CLI {where}. Hãy cài từ {url}",
+  "settingsForgeCliSignInAgain": "Hãy đăng nhập lại GitHub CLI bằng {command}, rồi chọn Kiểm tra ngay.",
   "settingsForgeCliSignInFirst": "GitHub CLI chưa đăng nhập vào {host}. Hãy chạy {command} rồi thử lại.",
   "settingsForgeCodeExpired": "Mã đã hết hạn.",
   "settingsForgeCommitChange": "Đổi",

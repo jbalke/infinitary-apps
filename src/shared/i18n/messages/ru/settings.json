@@ -946,6 +946,7 @@
   "settingsForgeCliMissingScopes": "Во входе GitHub CLI не хватает {scopes}. Выполните {command}, затем выберите «Проверить сейчас».",
   "settingsForgeCliNotInstalled": "GitHub CLI не установлен. Установите его с {url}",
   "settingsForgeCliNotInstalledOn": "GitHub CLI не установлен {where}. Установите его с {url}",
+  "settingsForgeCliSignInAgain": "Снова войдите в GitHub CLI командой {command}, затем выберите «Проверить сейчас».",
   "settingsForgeCliSignInFirst": "GitHub CLI не выполнил вход в {host}. Выполните {command} и попробуйте снова.",
   "settingsForgeCodeExpired": "Срок действия кода истёк.",
   "settingsForgeCommitChange": "Изменить",

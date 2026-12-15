@@ -5336,6 +5336,7 @@ object PhoneMessages {
     fun `settingsForgeCliMissingScopes`(`command`: String, `scopes`: String): String = PhoneWords.format("settingsForgeCliMissingScopes", listOf(`command`, `scopes`))
     fun `settingsForgeCliNotInstalled`(`url`: String): String = PhoneWords.format("settingsForgeCliNotInstalled", listOf(`url`))
     fun `settingsForgeCliNotInstalledOn`(`url`: String, `where`: String): String = PhoneWords.format("settingsForgeCliNotInstalledOn", listOf(`url`, `where`))
+    fun `settingsForgeCliSignInAgain`(`command`: String): String = PhoneWords.format("settingsForgeCliSignInAgain", listOf(`command`))
     fun `settingsForgeCliSignInFirst`(`command`: String, `host`: String): String = PhoneWords.format("settingsForgeCliSignInFirst", listOf(`command`, `host`))
     fun `settingsForgeCodeExpired`(): String = PhoneWords.format("settingsForgeCodeExpired", listOf())
     fun `settingsForgeCommitChange`(): String = PhoneWords.format("settingsForgeCommitChange", listOf())

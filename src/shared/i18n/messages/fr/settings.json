@@ -931,6 +931,7 @@
   "settingsForgeCliMissingScopes": "Il manque {scopes} à la connexion de GitHub CLI. Exécutez {command}, puis choisissez Vérifier maintenant.",
   "settingsForgeCliNotInstalled": "GitHub CLI n’est pas installé. Installez-le depuis {url}",
   "settingsForgeCliNotInstalledOn": "GitHub CLI n’est pas installé {where}. Installez-le depuis {url}",
+  "settingsForgeCliSignInAgain": "Reconnectez GitHub CLI avec {command}, puis choisissez Vérifier maintenant.",
   "settingsForgeCliSignInFirst": "GitHub CLI n’est pas connecté à {host}. Exécutez {command}, puis réessayez.",
   "settingsForgeCodeExpired": "Le code a expiré.",
   "settingsForgeCommitChange": "Modifier",

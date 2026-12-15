@@ -18,7 +18,7 @@ const ORG_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
  */
 function orgBlockOf(response: Response, said: string, path: string): ForgeOrgBlock | undefined {
   if (response.status !== 403) return undefined;
-  const sso = response.headers.get("x-github-sso")?.match(/^required;\s*url=(\S+)$/i)?.[1];
+  const sso = response.headers.get("x-github-sso")?.match(/^required;\s*url=([^;\s]+)/i)?.[1];
   if (!sso && !/has enabled OAuth App access restrictions/i.test(said)) return undefined;
   const org =
     said.match(/the [`'"]?([A-Za-z0-9-]+)[`'"]? organization/i)?.[1] ??

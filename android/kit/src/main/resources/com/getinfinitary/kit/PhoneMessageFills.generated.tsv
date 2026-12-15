@@ -5330,6 +5330,7 @@ settingsForgeChecking
 settingsForgeCliMissingScopes	command,scopes	
 settingsForgeCliNotInstalled	url	
 settingsForgeCliNotInstalledOn	url,where	
+settingsForgeCliSignInAgain	command	
 settingsForgeCliSignInFirst	command,host	
 settingsForgeCodeExpired		
 settingsForgeCommitChange		
