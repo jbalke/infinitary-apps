@@ -339,7 +339,7 @@ GitHub says so in two ways, and the app reads only these: a 403 whose message na
 Any other 403, and every 404, keeps its usual meaning: nothing guesses a block.
 
 - **Reading it** (`orgBlockOf` in `providers/github/failures.ts`): the 403 becomes `ForgeOrgBlocked`, a `permission` failure carrying the organization's login and the single sign-on page, and `GitHubForge` tells `ForgeSignIns.orgBlocked`, as a 401 tells `rejected`.
-- **Keeping it**: in memory, per host, for the sign-in on file when GitHub said it, at most four organizations; Check now, a new sign-in or a sign-out forgets it, and the next refusal names it again.
+- **Keeping it**: in memory, per host, for the sign-in on file when GitHub said it, at most four organizations, each named once until forgotten; Check now, a new sign-in or a sign-out forgets it, and the next refusal names it again.
   The single sign-on page is kept only as an https address on the host itself.
 - **Saying it**: the host's row names each organization (`ForgeSignInView.orgBlocks`, `forgeOrgBlockText`): single sign-on with an "Authorize on GitHub" button that opens GitHub's page, or the OAuth app restriction, which for the app's own sign-in suggests signing in again with Use GitHub CLI.
 - **Add project**: git says only that a repository was not found, so when a clone from a GitHub host the app is signed in to fails, the core reads the repository once through the API (`findProject`); a block fails the add with the organization's name and, for single sign-on, GitHub's page.

@@ -224,7 +224,7 @@ An older connection already using a reserved name gets a distinct name automatic
 Settings explains the change directly below the renamed row, even while collapsed, and the crew's discovery and the first mate's roster carry the same explanation.
 GitHub sign-in, clones and pull requests never wait on an integration rename.
 A sign-in made through GitHub CLI (`docs/forge.md`, "GitHub CLI's sign-in") is the same row: it reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions", says "Sign in to GitHub CLI again with gh auth login --hostname github.com, then Check now." with a Check now button when GitHub CLI's sign-in stops working, names the scopes it lacks with the `gh auth refresh` command that adds them, and removing it deletes the app's file only.
-Any GitHub row names an organization GitHub said keeps its sign-in out (`docs/forge.md`, "An organization that keeps a sign-in out").
+A GitHub row on the first mate's computer names an organization GitHub said keeps its sign-in out (`docs/forge.md`, "An organization that keeps a sign-in out").
 Its two actions are the gateway's two calls through that sign-in, whatever the caller's project is: `read` (GET or HEAD one REST path) and `write` (POST, PATCH, PUT or DELETE) follow the same per-action approval rule.
 The integration service owns approval for both calls, while the gateway still enforces its API limits and refuses merges and default-branch changes.
 The first mate's calls go through the same sign-in as its seat's own (`GithubGatewayService.readAsSeat` and `writeAsSeat`), count against its seat's allowance, and its write keeps the same merge and default-branch refusals.
