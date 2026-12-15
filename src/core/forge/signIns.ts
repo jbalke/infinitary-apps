@@ -961,7 +961,7 @@ export class ForgeSignIns {
     await Promise.all(this.signedInHosts().map((host) => this.checkHost(host)));
   }
 
-  /** Ask one host now, as the tick would (the integration's Check now). */
+  /** Ask one host now (the integration's Check now): the tick's read, after forgetting the host's organization blocks. */
   checkNow(host: string): Promise<void> {
     // An organization authorized since GitHub refused is forgotten; the next refusal names it again.
     if (this.orgBlocks.delete(host)) this.pushView();

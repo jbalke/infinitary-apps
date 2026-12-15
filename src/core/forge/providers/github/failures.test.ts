@@ -14,7 +14,7 @@ async function refusing(answer: {
       "GET /repos/acme/lab": () => ({
         status: answer.status,
         json: { message: answer.message },
-        ...(answer.headers ? { headers: answer.headers } : {}),
+        headers: answer.headers,
       }),
     },
     undefined,

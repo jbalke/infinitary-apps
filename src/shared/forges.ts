@@ -377,7 +377,7 @@ export function forgeCliProblemText(
     case "none":
       return m.settingsForgeCliSignInFirst({
         host: where,
-        command: `gh auth login --hostname ${host ?? GITHUB_COM}`,
+        command: ghAuthLoginCommand(host ?? GITHUB_COM),
       });
     case "refused":
       return `${where} did not accept GitHub CLI's sign-in. Sign in to GitHub CLI again, then try again.`;
@@ -388,9 +388,11 @@ export function forgeCliProblemText(
   }
 }
 
+const ghAuthLoginCommand = (host: string): string => `gh auth login --hostname ${host}`;
+
 /** A row whose GitHub CLI sign-in stopped working: the command that signs it in again. */
 export function forgeCliReauthText(host: string): string {
-  return m.settingsForgeCliSignInAgain({ command: `gh auth login --hostname ${host}` });
+  return m.settingsForgeCliSignInAgain({ command: ghAuthLoginCommand(host) });
 }
 
 /** GitHub CLI's own page, where a person installs it. */

@@ -96,15 +96,11 @@ function integrationRowView(
   }
   if (integration.kind !== "mcp") {
     const row = forgeRowView({ name: integration.name, state: integration.health });
-    return {
-      ...row,
-      badge: m.settingsIntegrationsSignedIn(),
-      problem: row.reauth
-        ? way === "cli"
-          ? forgeCliReauthText(integration.host ?? INTEGRATIONS_SIGN_IN_HOST)
-          : FORGE_SECTION_WORDS.reauth
-        : null,
-    };
+    const reauth =
+      way === "cli"
+        ? forgeCliReauthText(integration.host ?? INTEGRATIONS_SIGN_IN_HOST)
+        : FORGE_SECTION_WORDS.reauth;
+    return { ...row, badge: m.settingsIntegrationsSignedIn(), problem: row.reauth ? reauth : null };
   }
   // A server whose sign-in ended signs in again from its row.
   if (integration.signIn && integration.health === "needs_reauth") {
