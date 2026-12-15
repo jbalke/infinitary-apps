@@ -5946,6 +5946,10 @@
     <string name="settingsForgeBrowserStepScopes">Turn off %2$s and select %1$s and %3$s. These allow Infinitary to read your projects, push and merge changes.</string>
     <string name="settingsForgeCancel">Cancel</string>
     <string name="settingsForgeChecking">Checking...</string>
+    <string name="settingsForgeCliMissingScopes">GitHub CLI\'s sign-in lacks %2$s. Run %1$s, then choose Check now.</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI is not installed. Install it from %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI is not installed %2$s. Install it from %1$s</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI is not signed in to %2$s. Run %1$s, then try again.</string>
     <string name="settingsForgeCodeExpired">The code expired.</string>
     <string name="settingsForgeCommitChange">Change</string>
     <string name="settingsForgeCommitChangeLabel">Change who commits through %1$s %2$s</string>
@@ -5963,6 +5967,11 @@
     <string name="settingsForgeMakeKey">Make a key on %1$s</string>
     <string name="settingsForgeNewCode">Get a new code</string>
     <string name="settingsForgeNotSignedIn">not signed in to %1$s</string>
+    <string name="settingsForgeOrgRestricted">The %1$s organization does not allow this GitHub sign-in.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">The %1$s organization does not allow Infinitary\'s own GitHub sign-in. Sign out, then sign in with Use GitHub CLI.</string>
+    <string name="settingsForgeOrgSso">The %1$s organization requires single sign-on for this GitHub sign-in. Authorize it on GitHub, then try again.</string>
+    <string name="settingsForgeOrgSsoAt">The %1$s organization requires single sign-on for this GitHub sign-in. Authorize it at %2$s, then try again.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Authorize on GitHub</string>
     <string name="settingsForgeRowActions">%1$s %2$s actions</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Sign in</string>

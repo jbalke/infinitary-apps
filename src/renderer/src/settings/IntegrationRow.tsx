@@ -1,5 +1,5 @@
 import { changeRequestHostAt } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "@shared/forges";
+import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS, type ForgeSignInView } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -9,6 +9,7 @@ import {
 } from "@shared/integrations";
 import { useRef } from "react";
 import { Badge, Button, RowMenu, StatusDot, type StatusDotTone } from "../design";
+import { ForgeRowWarnings } from "./ForgeRowWarnings";
 import { forgeRowView } from "./ForgeSection";
 import { type GoogleClientState, googleNextWords } from "./GoogleClientSetup";
 
@@ -128,6 +129,7 @@ export function IntegrationRow({
   onClient,
   clientChecking = false,
   way,
+  signIn,
   open,
   busy,
   onToggle,
@@ -148,6 +150,8 @@ export function IntegrationRow({
   clientChecking?: boolean;
   /** The sign-in is GitHub CLI's: signed in again there, so the row offers Check now. */
   way?: "cli" | undefined;
+  /** A code host's sign-in, whose warnings the row says while it still works. */
+  signIn?: ForgeSignInView | undefined;
   open: boolean;
   busy: boolean;
   onToggle: () => void;
@@ -236,6 +240,7 @@ export function IntegrationRow({
           <Badge tone="ok">{row.badge}</Badge>
         )}
         <span className="fm-forges-sub">{integrationRowSub(integration, way, place)}</span>
+        {signIn && <ForgeRowWarnings host={signIn.host} signIn={signIn} />}
       </span>
       <span className="fm-forges-action">
         {client && (

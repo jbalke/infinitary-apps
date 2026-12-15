@@ -5327,6 +5327,10 @@ settingsForgeBrowserStepSave	id,secret
 settingsForgeBrowserStepScopes	api,confidential,write	
 settingsForgeCancel		
 settingsForgeChecking		
+settingsForgeCliMissingScopes	command,scopes	
+settingsForgeCliNotInstalled	url	
+settingsForgeCliNotInstalledOn	url,where	
+settingsForgeCliSignInFirst	command,host	
 settingsForgeCodeExpired		
 settingsForgeCommitChange		
 settingsForgeCommitChangeLabel	host,where	
@@ -5344,6 +5348,11 @@ settingsForgeKeyNotDataCenter	host
 settingsForgeMakeKey	host	
 settingsForgeNewCode		
 settingsForgeNotSignedIn	host	
+settingsForgeOrgRestricted	org	
+settingsForgeOrgRestrictedUseCli	org	
+settingsForgeOrgSso	org	
+settingsForgeOrgSsoAt	org,url	
+settingsForgeOrgSsoAuthorize		
 settingsForgeRowActions	host,where	
 settingsForgeServerOn	name,where	
 settingsForgeSignIn		

@@ -89,6 +89,8 @@ export {
   ForgeError,
   ForgeMergeUnconfirmed,
   ForgeMovedError,
+  type ForgeOrgBlock,
+  ForgeOrgBlocked,
   ForgeWriteError,
   isFullCommitId,
   isRedCheckState,

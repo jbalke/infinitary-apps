@@ -37,7 +37,9 @@ import {
   type GitHubCli,
   type GitHubCliToken,
   isGitHubCliPath,
+  missingGitHubScopes,
 } from "./githubCli";
+import type { ForgeOrgBlock } from "./forge";
 
 /**
  * The app's own sign-ins where projects live (git integration PR 1.2,
@@ -147,6 +149,32 @@ function attributionGeneration(record: ForgeSignInRecord): string {
 
 function generation(record: ForgeSignInRecord): string {
   return record.generation ?? `legacy:${record.createdAt}`;
+}
+
+/** A sign-in through GitHub CLI that lacks a scope the app's own sign-in asks for names it. */
+function missingScopesOf(
+  record: ForgeSignInRecord | "unreadable" | undefined,
+): { missingScopes?: string[] } {
+  if (!record || record === "unreadable" || record.way !== "cli") return {};
+  const missing = missingGitHubScopes(record.scopes);
+  return missing.length > 0 ? { missingScopes: missing } : {};
+}
+
+/** The organizations a row names at most: the latest ones GitHub named. */
+const MAX_ORG_BLOCKS = 4;
+
+/** An https page on the host itself, as GitHub's single sign-on page is. */
+function isPageOn(address: string, host: string): boolean {
+  try {
+    const url = new URL(address);
+    return url.protocol === "https:" && url.host === host && address.length <= 2048;
+  } catch {
+    return false;
+  }
+}
+
+function sameScopes(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((scope) => b.includes(scope));
 }
 
 export function commitIdentityRevision(record: ForgeSignInRecord): string {
@@ -485,6 +513,8 @@ export class ForgeSignIns {
   /** GitHub CLI's last answer per host, kept a minute; one ask at a time per host. */
   private readonly cliTokens = new Map<string, { token: string; at: number }>();
   private readonly cliAsking = new Map<string, Promise<GitHubCliToken>>();
+  /** What GitHub said organizations keep out, per host, for the sign-in on file when it said so. */
+  private readonly orgBlocks = new Map<string, { generation: string; blocks: ForgeOrgBlock[] }>();
 
   constructor(private readonly options: ForgeSignInsOptions) {
     for (const host of this.signedInHosts()) {
@@ -542,6 +572,8 @@ export class ForgeSignIns {
           : {}),
         ...serverOf(this.provider(host)),
         ...(record && record !== "unreadable" && record.way ? { way: record.way } : {}),
+        ...missingScopesOf(record),
+        ...this.orgBlocksOf(host, record),
       };
     });
     return {
@@ -849,6 +881,40 @@ export class ForgeSignIns {
     return { ok: true, host };
   }
 
+  /**
+   * GitHub said an organization keeps this host's sign-in out: its row
+   * names the organization until another sign-in replaces this one. The
+   * single sign-on page is kept only as an https address on the host itself.
+   */
+  orgBlocked(host: string, block: ForgeOrgBlock): void {
+    const record = this.usable(host);
+    if (!record) return;
+    const sso = block.sso && isPageOn(block.sso, host) ? block.sso : undefined;
+    const kept = this.orgBlocks.get(host);
+    const earlier = kept?.generation === generation(record) ? kept.blocks : [];
+    const others = earlier.filter((entry) => entry.org !== block.org);
+    const same = earlier.find((entry) => entry.org === block.org);
+    if (same && same.sso === sso) return;
+    const blocks = [...others, { org: block.org, ...(sso ? { sso } : {}) }].slice(-MAX_ORG_BLOCKS);
+    this.orgBlocks.set(host, { generation: generation(record), blocks });
+    this.log(`${host}: GitHub said ${block.org} keeps this sign-in out${sso ? " until single sign-on authorizes it" : ""}`);
+    this.pushView();
+  }
+
+  private orgBlocksOf(
+    host: string,
+    record: ForgeSignInRecord | "unreadable" | undefined,
+  ): { orgBlocks?: ForgeOrgBlock[] } {
+    const kept = this.orgBlocks.get(host);
+    if (!record || record === "unreadable" || kept?.generation !== generation(record)) return {};
+    return { orgBlocks: kept.blocks };
+  }
+
+  /** Settings opened: GitHub CLI installed since the last look shows its line without a restart. */
+  lookForCli(): void {
+    this.options.cli?.lookAgain?.();
+  }
+
   /** How a host's sign-in on file is made: GitHub CLI's, or the app's own. */
   wayOf(host: string): "cli" | undefined {
     return this.usable(host)?.way;
@@ -1012,7 +1078,10 @@ export class ForgeSignIns {
       return undefined;
     const answer = `through GitHub CLI, ${answerOf(reading)}`;
     if (reading.state === "ok") {
-      if (reading.login !== now.login) this.identify(host, now, reading.login);
+      const scopes = reading.scopes ?? [];
+      // A `gh auth refresh` that added scopes clears the row's warning on Check now.
+      if (reading.login !== now.login || !sameScopes(scopes, now.scopes))
+        this.identify(host, { ...now, scopes }, reading.login);
       return { next: { state: "ok", login: reading.login }, answer };
     }
     this.cliTokens.delete(host);

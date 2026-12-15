@@ -1545,6 +1545,7 @@ export async function createServices(
     batches,
     workspace,
     forges: forgeSignIns,
+    accountForge: forges.accountForge,
     integrations,
     integrationInbox,
     secrets,

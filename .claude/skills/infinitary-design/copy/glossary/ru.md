@@ -230,6 +230,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Settings | Настройки | Plural, so "Настройки открыты". |
 | Sharing (Settings section) | Общий доступ | As macOS Russian names Sharing. |
 | sign-in / sign in | вход / войти | "войти снова". |
+| single sign-on (an organization's, on GitHub) | единый вход (SSO) | What a GitHub organization can require before a sign-in reaches it; "SSO" kept as GitHub writes it. |
 | skills (an agent's) | навыки | |
 | spending budget (a pay-per-use account's own amount per day, week or month) | бюджет расходов | «Бюджет» alone on the button, the row and the task's facts; the menu item says «Бюджет расходов» and the command «Задать бюджет расходов»; the crew «распределяет работу» (paces) within it. Kept apart from «лимит» (a plan's allowance). |
 | standing reply (your words kept on a task, which pass its holds) | постоянный ответ | |

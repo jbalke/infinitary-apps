@@ -5123,6 +5123,10 @@
 "settingsForgeBrowserStepScopes" = "Desative %2$@ e selecione %1$@ e %3$@. Eles permitem que o Infinitary leia seus projetos, faça push e mescle alterações.";
 "settingsForgeCancel" = "Cancelar";
 "settingsForgeChecking" = "Verificando...";
+"settingsForgeCliMissingScopes" = "Falta %2$@ no login do GitHub CLI. Execute %1$@ e escolha Verificar agora.";
+"settingsForgeCliNotInstalled" = "O GitHub CLI não está instalado. Instale-o em %1$@";
+"settingsForgeCliNotInstalledOn" = "O GitHub CLI não está instalado %2$@. Instale-o em %1$@";
+"settingsForgeCliSignInFirst" = "O GitHub CLI não fez login no %2$@. Execute %1$@ e tente de novo.";
 "settingsForgeCodeExpired" = "O código expirou.";
 "settingsForgeCommitChange" = "Alterar";
 "settingsForgeCommitChangeLabel" = "Alterar quem faz commits pelo %1$@ %2$@";
@@ -5140,6 +5144,11 @@
 "settingsForgeMakeKey" = "Criar uma chave no %1$@";
 "settingsForgeNewCode" = "Obter um novo código";
 "settingsForgeNotSignedIn" = "sem login no %1$@";
+"settingsForgeOrgRestricted" = "A organização %1$@ não permite este login do GitHub.";
+"settingsForgeOrgRestrictedUseCli" = "A organização %1$@ não permite o login do GitHub do próprio Infinitary. Saia e faça login de novo com “Use GitHub CLI”.";
+"settingsForgeOrgSso" = "A organização %1$@ exige logon único (SSO) para este login do GitHub. Autorize-o no GitHub e tente de novo.";
+"settingsForgeOrgSsoAt" = "A organização %1$@ exige logon único (SSO) para este login do GitHub. Autorize-o em %2$@ e tente de novo.";
+"settingsForgeOrgSsoAuthorize" = "Autorizar no GitHub";
 "settingsForgeRowActions" = "Ações de %1$@ %2$@";
 "settingsForgeServerOn" = "%1$@ %2$@";
 "settingsForgeSignIn" = "Fazer login";

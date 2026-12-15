@@ -6151,6 +6151,10 @@
     <string name="settingsForgeBrowserStepScopes">Désactivez %2$s et sélectionnez %1$s et %3$s. Ils permettent à Infinitary de lire vos projets, de pousser et de fusionner des modifications.</string>
     <string name="settingsForgeCancel">Annuler</string>
     <string name="settingsForgeChecking">Vérification...</string>
+    <string name="settingsForgeCliMissingScopes">Il manque %2$s à la connexion de GitHub CLI. Exécutez %1$s, puis choisissez Vérifier maintenant.</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI n’est pas installé. Installez-le depuis %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI n’est pas installé %2$s. Installez-le depuis %1$s</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI n’est pas connecté à %2$s. Exécutez %1$s, puis réessayez.</string>
     <string name="settingsForgeCodeExpired">Le code a expiré.</string>
     <string name="settingsForgeCommitChange">Modifier</string>
     <string name="settingsForgeCommitChangeLabel">Modifier qui signe les commits via %1$s %2$s</string>
@@ -6168,6 +6172,11 @@
     <string name="settingsForgeMakeKey">Créer une clé sur %1$s</string>
     <string name="settingsForgeNewCode">Obtenir un nouveau code</string>
     <string name="settingsForgeNotSignedIn">non connecté à %1$s</string>
+    <string name="settingsForgeOrgRestricted">L’organisation %1$s n’autorise pas cette connexion GitHub.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">L’organisation %1$s n’autorise pas la connexion GitHub propre à Infinitary. Déconnectez-vous, puis reconnectez-vous avec « Use GitHub CLI ».</string>
+    <string name="settingsForgeOrgSso">L’organisation %1$s exige l’authentification unique (SSO) pour cette connexion GitHub. Autorisez-la sur GitHub, puis réessayez.</string>
+    <string name="settingsForgeOrgSsoAt">L’organisation %1$s exige l’authentification unique (SSO) pour cette connexion GitHub. Autorisez-la sur %2$s, puis réessayez.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Autoriser sur GitHub</string>
     <string name="settingsForgeRowActions">Actions %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Se connecter</string>

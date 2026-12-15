@@ -5123,6 +5123,10 @@
 "settingsForgeBrowserStepScopes" = "%2$@ をオフにし、%1$@ と %3$@ を選択します。これで Infinitary がプロジェクトを読み取り、変更をプッシュしてマージできるようになります。";
 "settingsForgeCancel" = "キャンセル";
 "settingsForgeChecking" = "確認中...";
+"settingsForgeCliMissingScopes" = "GitHub CLI のサインインに %2$@ がありません。%1$@ を実行してから、「今すぐ確認」を選んでください。";
+"settingsForgeCliNotInstalled" = "GitHub CLI がインストールされていません。%1$@ からインストールしてください";
+"settingsForgeCliNotInstalledOn" = "GitHub CLI が%2$@インストールされていません。%1$@ からインストールしてください";
+"settingsForgeCliSignInFirst" = "GitHub CLI が %2$@ にサインインしていません。%1$@ を実行してから、もう一度お試しください。";
 "settingsForgeCodeExpired" = "コードの期限が切れました。";
 "settingsForgeCommitChange" = "変更";
 "settingsForgeCommitChangeLabel" = "%2$@ %1$@ 経由でコミットする作成者を変更";
@@ -5140,6 +5144,11 @@
 "settingsForgeMakeKey" = "%1$@ でキーを作成";
 "settingsForgeNewCode" = "新しいコードを取得";
 "settingsForgeNotSignedIn" = "%1$@ にサインインしていません";
+"settingsForgeOrgRestricted" = "%1$@ 組織はこの GitHub サインインを許可していません。";
+"settingsForgeOrgRestrictedUseCli" = "%1$@ 組織は Infinitary 自身の GitHub サインインを許可していません。サインアウトしてから、「Use GitHub CLI」でサインインしてください。";
+"settingsForgeOrgSso" = "%1$@ 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。GitHub で承認してから、もう一度お試しください。";
+"settingsForgeOrgSsoAt" = "%1$@ 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。%2$@ で承認してから、もう一度お試しください。";
+"settingsForgeOrgSsoAuthorize" = "GitHub で承認";
 "settingsForgeRowActions" = "%1$@ に%2$@行う操作";
 "settingsForgeServerOn" = "%1$@ は%2$@";
 "settingsForgeSignIn" = "サインイン";

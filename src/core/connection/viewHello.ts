@@ -18,6 +18,7 @@ import {
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
   FORGE_COMMIT_IDENTITY,
+  GITHUB_SIGN_IN_WARNINGS,
   HOME_ADDED_ADDRESSES,
   INTEGRATION_RUNS_AT,
   MCP_COMMAND_EDIT,
@@ -106,6 +107,7 @@ export function unnumberedFor(hello: ViewHello, name: FoldedInto16): Unnumbered 
 export function unreadLook(hello: ViewHello): string[] {
   return [
     ...(listsChange(hello.changes, FORGE_COMMIT_IDENTITY) ? [] : ["commitIdentity"]),
+    ...(listsChange(hello.changes, GITHUB_SIGN_IN_WARNINGS) ? [] : ["missingScopes", "orgBlocks"]),
     ...(viewHas(hello, "language-choice") ? [] : ["language"]),
     ...(viewHas(hello, "font-choice") ? [] : ["fonts"]),
     ...(listsChange(hello.changes, AMBIENT_MUSIC) ? [] : ["ambientMusic", "ambientVolume"]),

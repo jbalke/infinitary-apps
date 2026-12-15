@@ -5741,6 +5741,10 @@
     <string name="settingsForgeBrowserStepScopes">%2$s をオフにし、%1$s と %3$s を選択します。これで Infinitary がプロジェクトを読み取り、変更をプッシュしてマージできるようになります。</string>
     <string name="settingsForgeCancel">キャンセル</string>
     <string name="settingsForgeChecking">確認中...</string>
+    <string name="settingsForgeCliMissingScopes">GitHub CLI のサインインに %2$s がありません。%1$s を実行してから、「今すぐ確認」を選んでください。</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI がインストールされていません。%1$s からインストールしてください</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI が%2$sインストールされていません。%1$s からインストールしてください</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI が %2$s にサインインしていません。%1$s を実行してから、もう一度お試しください。</string>
     <string name="settingsForgeCodeExpired">コードの期限が切れました。</string>
     <string name="settingsForgeCommitChange">変更</string>
     <string name="settingsForgeCommitChangeLabel">%2$s %1$s 経由でコミットする作成者を変更</string>
@@ -5758,6 +5762,11 @@
     <string name="settingsForgeMakeKey">%1$s でキーを作成</string>
     <string name="settingsForgeNewCode">新しいコードを取得</string>
     <string name="settingsForgeNotSignedIn">%1$s にサインインしていません</string>
+    <string name="settingsForgeOrgRestricted">%1$s 組織はこの GitHub サインインを許可していません。</string>
+    <string name="settingsForgeOrgRestrictedUseCli">%1$s 組織は Infinitary 自身の GitHub サインインを許可していません。サインアウトしてから、「Use GitHub CLI」でサインインしてください。</string>
+    <string name="settingsForgeOrgSso">%1$s 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。GitHub で承認してから、もう一度お試しください。</string>
+    <string name="settingsForgeOrgSsoAt">%1$s 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。%2$s で承認してから、もう一度お試しください。</string>
+    <string name="settingsForgeOrgSsoAuthorize">GitHub で承認</string>
     <string name="settingsForgeRowActions">%1$s に%2$s行う操作</string>
     <string name="settingsForgeServerOn">%1$s は%2$s</string>
     <string name="settingsForgeSignIn">サインイン</string>

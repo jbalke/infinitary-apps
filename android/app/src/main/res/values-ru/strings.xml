@@ -6356,6 +6356,10 @@
     <string name="settingsForgeBrowserStepScopes">Выключите %2$s и отметьте %1$s и %3$s. Они позволяют Infinitary читать ваши проекты, отправлять и сливать изменения.</string>
     <string name="settingsForgeCancel">Отменить</string>
     <string name="settingsForgeChecking">Проверка…</string>
+    <string name="settingsForgeCliMissingScopes">Во входе GitHub CLI не хватает %2$s. Выполните %1$s, затем выберите «Проверить сейчас».</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI не установлен. Установите его с %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI не установлен %2$s. Установите его с %1$s</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI не выполнил вход в %2$s. Выполните %1$s и попробуйте снова.</string>
     <string name="settingsForgeCodeExpired">Срок действия кода истёк.</string>
     <string name="settingsForgeCommitChange">Изменить</string>
     <string name="settingsForgeCommitChangeLabel">Изменить автора коммитов через %1$s %2$s</string>
@@ -6373,6 +6377,11 @@
     <string name="settingsForgeMakeKey">Создать ключ на %1$s</string>
     <string name="settingsForgeNewCode">Получить новый код</string>
     <string name="settingsForgeNotSignedIn">вход в %1$s не выполнен</string>
+    <string name="settingsForgeOrgRestricted">Организация %1$s не разрешает этот вход в GitHub.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">Организация %1$s не разрешает собственный вход Infinitary в GitHub. Выйдите, затем войдите через «Use GitHub CLI».</string>
+    <string name="settingsForgeOrgSso">Организация %1$s требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на GitHub и попробуйте снова.</string>
+    <string name="settingsForgeOrgSsoAt">Организация %1$s требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на странице %2$s и попробуйте снова.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Авторизовать на GitHub</string>
     <string name="settingsForgeRowActions">Действия %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Войти</string>

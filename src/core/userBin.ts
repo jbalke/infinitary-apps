@@ -101,22 +101,23 @@ export const PROGRAM_LOOKUP_KEPT_MS = 60_000;
  * when PATH changes, and otherwise checked again off the thread once it is
  * `PROGRAM_LOOKUP_KEPT_MS` old, so a program installed or removed later is
  * seen by a read after that check ends; `changed` hears when that check
- * answers differently, so a view that asked can be drawn again.
+ * answers differently, so a view that asked can be drawn again. `fresh`
+ * starts that check whatever the answer's age, as when Settings opens.
  */
 export function keptProgramLookup(
   name: string,
   options: { now?: () => number; changed?: () => void } = {},
-): (env: NodeJS.ProcessEnv) => string | undefined {
+): (env: NodeJS.ProcessEnv, fresh?: boolean) => string | undefined {
   const now = options.now ?? Date.now;
   let kept: { path: string; found: string | undefined; at: number } | undefined;
   let checking = false;
-  return (env) => {
+  return (env, fresh = false) => {
     const path = env.PATH ?? "";
     if (kept?.path !== path) {
       kept = { path, found: findOnPath(name, env), at: now() };
       return kept.found;
     }
-    if (!checking && now() - kept.at >= PROGRAM_LOOKUP_KEPT_MS) {
+    if (!checking && (fresh || now() - kept.at >= PROGRAM_LOOKUP_KEPT_MS)) {
       checking = true;
       const asked = now();
       void findOnPathLater(name, env)

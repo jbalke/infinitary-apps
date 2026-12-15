@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { settingFrom } from "@shared/envSettings";
 import { hostEnv } from "../hostEnv";
 import { keptProgramLookup } from "../userBin";
+import { GITHUB_OAUTH_SCOPES } from "./providers/github/oauth";
 
 /**
  * GitHub CLI's own sign-in, for a person whose organization blocks
@@ -40,7 +41,27 @@ export type GitHubCli = {
   token: (program: string, host: string) => Promise<GitHubCliToken>;
   /** Hears `find`'s answer change without a call to it, as when GitHub CLI is installed while the app runs. */
   onFound?: (listener: () => void) => void;
+  /** Looks for the program again off the main thread; `onFound` hears a different answer. */
+  lookAgain?: () => void;
 };
+
+/** Broader scopes GitHub counts as holding a narrower one the app asks for. */
+const COVERING_SCOPES: Readonly<Record<string, readonly string[]>> = {
+  "read:org": ["write:org", "admin:org"],
+};
+
+/**
+ * Which of the scopes the app's own sign-in asks for a sign-in through
+ * GitHub CLI lacks, from the scopes GitHub reported for it. A token that
+ * reports none, such as a fine-grained or `GH_TOKEN` one, is not checked.
+ */
+export function missingGitHubScopes(held: readonly string[]): string[] {
+  if (held.length === 0) return [];
+  return GITHUB_OAUTH_SCOPES.split(" ").filter(
+    (scope) =>
+      !held.includes(scope) && !(COVERING_SCOPES[scope] ?? []).some((wider) => held.includes(wider)),
+  );
+}
 
 /** A path the git helper can read back from the one-line sign-in file with a line tool. */
 export function isGitHubCliPath(path: string): boolean {
@@ -113,5 +134,8 @@ export function githubCliFor(options: { packaged: boolean; env?: NodeJS.ProcessE
     },
     token: (program, host) => readGitHubCliToken(program, host),
     onFound: (listener) => listeners.add(listener),
+    lookAgain: () => {
+      if (override === undefined) lookup(hostEnv(), true);
+    },
   };
 }

@@ -6766,6 +6766,10 @@
     <string name="settingsForgeBrowserStepScopes">أوقف %2$s وحدّد %1$s و%3$s. يتيح ذلك لـInfinitary قراءة مشاريعك ودفع التغييرات ودمجها.</string>
     <string name="settingsForgeCancel">إلغاء</string>
     <string name="settingsForgeChecking">جارٍ التحقق...</string>
+    <string name="settingsForgeCliMissingScopes">ينقص تسجيلَ دخول GitHub CLI %2$s. شغّل %1$s، ثم اختر «التحقق الآن».</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI غير مثبّت. ثبّته من %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI غير مثبّت %2$s. ثبّته من %1$s</string>
+    <string name="settingsForgeCliSignInFirst">لم يسجّل GitHub CLI الدخول إلى %2$s. شغّل %1$s، ثم حاول مجددًا.</string>
     <string name="settingsForgeCodeExpired">انتهت صلاحية الرمز.</string>
     <string name="settingsForgeCommitChange">تغيير</string>
     <string name="settingsForgeCommitChangeLabel">تغيير من يودِع عبر %1$s %2$s</string>
@@ -6783,6 +6787,11 @@
     <string name="settingsForgeMakeKey">إنشاء مفتاح على %1$s</string>
     <string name="settingsForgeNewCode">الحصول على رمز جديد</string>
     <string name="settingsForgeNotSignedIn">غير مسجّل الدخول إلى %1$s</string>
+    <string name="settingsForgeOrgRestricted">لا تسمح المؤسسة %1$s بتسجيل دخول GitHub هذا.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">لا تسمح المؤسسة %1$s بتسجيل دخول GitHub الخاص بـ Infinitary. سجّل الخروج، ثم سجّل الدخول عبر «Use GitHub CLI».</string>
+    <string name="settingsForgeOrgSso">تشترط المؤسسة %1$s تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على GitHub، ثم حاول مجددًا.</string>
+    <string name="settingsForgeOrgSsoAt">تشترط المؤسسة %1$s تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على %2$s، ثم حاول مجددًا.</string>
+    <string name="settingsForgeOrgSsoAuthorize">التخويل على GitHub</string>
     <string name="settingsForgeRowActions">إجراءات %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">تسجيل الدخول</string>

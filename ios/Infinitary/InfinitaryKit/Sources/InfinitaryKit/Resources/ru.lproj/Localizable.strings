@@ -5123,6 +5123,10 @@
 "settingsForgeBrowserStepScopes" = "Выключите %2$@ и отметьте %1$@ и %3$@. Они позволяют Infinitary читать ваши проекты, отправлять и сливать изменения.";
 "settingsForgeCancel" = "Отменить";
 "settingsForgeChecking" = "Проверка…";
+"settingsForgeCliMissingScopes" = "Во входе GitHub CLI не хватает %2$@. Выполните %1$@, затем выберите «Проверить сейчас».";
+"settingsForgeCliNotInstalled" = "GitHub CLI не установлен. Установите его с %1$@";
+"settingsForgeCliNotInstalledOn" = "GitHub CLI не установлен %2$@. Установите его с %1$@";
+"settingsForgeCliSignInFirst" = "GitHub CLI не выполнил вход в %2$@. Выполните %1$@ и попробуйте снова.";
 "settingsForgeCodeExpired" = "Срок действия кода истёк.";
 "settingsForgeCommitChange" = "Изменить";
 "settingsForgeCommitChangeLabel" = "Изменить автора коммитов через %1$@ %2$@";
@@ -5140,6 +5144,11 @@
 "settingsForgeMakeKey" = "Создать ключ на %1$@";
 "settingsForgeNewCode" = "Получить новый код";
 "settingsForgeNotSignedIn" = "вход в %1$@ не выполнен";
+"settingsForgeOrgRestricted" = "Организация %1$@ не разрешает этот вход в GitHub.";
+"settingsForgeOrgRestrictedUseCli" = "Организация %1$@ не разрешает собственный вход Infinitary в GitHub. Выйдите, затем войдите через «Use GitHub CLI».";
+"settingsForgeOrgSso" = "Организация %1$@ требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на GitHub и попробуйте снова.";
+"settingsForgeOrgSsoAt" = "Организация %1$@ требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на странице %2$@ и попробуйте снова.";
+"settingsForgeOrgSsoAuthorize" = "Авторизовать на GitHub";
 "settingsForgeRowActions" = "Действия %1$@ %2$@";
 "settingsForgeServerOn" = "%1$@ %2$@";
 "settingsForgeSignIn" = "Войти";

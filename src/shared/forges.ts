@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { HERE } from "./deviceNames";
+import { GITHUB_COM } from "./forge";
 import { CHANGE_REQUEST_HOSTS, type SignInKind, serverFactsAt, signInHost } from "./forgeKinds";
 import * as m from "./i18n/messages.generated.ts";
 
@@ -91,6 +92,20 @@ export const forgeSignInViewSchema = z
     server: forgeServerViewSchema.optional(),
     /** The sign-in is GitHub CLI's, asked each time it is needed; absent for the app's own. */
     way: z.enum(["cli"]).optional(),
+    /** The scopes the app asks for that GitHub CLI's sign-in lacks; absent when it lacks none or reports none. */
+    missingScopes: z.array(z.string().min(1).max(64)).max(8).optional(),
+    /** Organizations GitHub said keep this sign-in out, each with its single sign-on page when that is the reason. */
+    orgBlocks: z
+      .array(
+        z
+          .object({
+            org: z.string().min(1).max(39),
+            sso: z.string().url().max(2048).optional(),
+          })
+          .strict(),
+      )
+      .max(4)
+      .optional(),
   })
   .strict();
 export type ForgeSignInView = z.infer<typeof forgeSignInViewSchema>;
@@ -354,11 +369,12 @@ export function forgeCliProblemText(
     case "not-github":
       return `${where} is not a GitHub host.`;
     case "missing":
-      return on
-        ? `GitHub CLI is no longer found ${on}.`
-        : `GitHub CLI is no longer on ${HERE.this}.`;
+      return forgeCliMissingText(on);
     case "none":
-      return `GitHub CLI is not signed in to ${where}. Sign in to GitHub CLI, then try again.`;
+      return m.settingsForgeCliSignInFirst({
+        host: where,
+        command: `gh auth login --hostname ${host ?? GITHUB_COM}`,
+      });
     case "refused":
       return `${where} did not accept GitHub CLI's sign-in. Sign in to GitHub CLI again, then try again.`;
     case "unreachable":
@@ -366,6 +382,43 @@ export function forgeCliProblemText(
     case "failed":
       return FORGE_CLI_WORDS.failed;
   }
+}
+
+/** GitHub CLI's own page, where a person installs it. */
+export const GITHUB_CLI_PAGE = "https://cli.github.com";
+
+/** Why "Use GitHub CLI" is off: GitHub CLI is not on this computer, or on `on`, a computer that runs work. */
+export function forgeCliMissingText(on?: string): string {
+  return on
+    ? m.settingsForgeCliNotInstalledOn({ where: on, url: GITHUB_CLI_PAGE })
+    : m.settingsForgeCliNotInstalled({ url: GITHUB_CLI_PAGE });
+}
+
+/** A sign-in through GitHub CLI that lacks scopes the app asks for: which, and the command that adds them. */
+export function forgeCliScopesText(host: string, missing: readonly string[]): string {
+  return m.settingsForgeCliMissingScopes({
+    scopes: missing.join(", "),
+    command: `gh auth refresh --hostname ${host} -s ${missing.join(",")}`,
+  });
+}
+
+/**
+ * What a row says of an organization GitHub said keeps its sign-in out:
+ * single sign-on to authorize, with `at` naming GitHub's page where no link
+ * is drawn; or its OAuth app restriction, which GitHub CLI's sign-in passes
+ * where the app's own does not.
+ */
+export function forgeOrgBlockText(
+  block: { org: string; sso?: string | undefined },
+  options: { cli: boolean; at?: boolean },
+): string {
+  if (block.sso)
+    return options.at
+      ? m.settingsForgeOrgSsoAt({ org: block.org, url: block.sso })
+      : m.settingsForgeOrgSso({ org: block.org });
+  return options.cli
+    ? m.settingsForgeOrgRestricted({ org: block.org })
+    : m.settingsForgeOrgRestrictedUseCli({ org: block.org });
 }
 
 /** The refused sign-in card's opening words when the sign-in is GitHub CLI's. */

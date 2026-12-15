@@ -325,7 +325,7 @@ export function KeyAside({
   computer,
 }: {
   form: KeyForm;
-  /** GitHub CLI is where the key is kept and the server is GitHub Enterprise: offer its sign-in. */
+  /** GitHub CLI is where the key is kept; a GitHub Enterprise form offers its sign-in either way. */
   githubCli: boolean;
   onDone: () => void;
   onCancel: () => void;
@@ -462,9 +462,10 @@ export function KeyAside({
           {m.settingsForgeCancel()}
         </Button>
       </div>
-      {githubCli && host && (
+      {form.server.kind === "github" && host && (
         <GitHubCliLine
           address={host}
+          installed={githubCli}
           onDone={onDone}
           {...(computer ? { where: computer.where, ask: () => computer.cli(host) } : {})}
         />
@@ -490,7 +491,7 @@ export function ForgeSignInStep({
 }: {
   view: ForgesView;
   onRetry: (host: string) => void;
-  /** Offer GitHub CLI's sign-in under the code: a GitHub host, with GitHub CLI on this computer. */
+  /** GitHub CLI is on this computer; a GitHub host's code offers its sign-in either way. */
   githubCli?: boolean;
 }) {
   const name = (host: string) =>
@@ -500,6 +501,8 @@ export function ForgeSignInStep({
   const step = forgeFlow(view, (host) => m.settingsForgeUnreachable({ host: name(host) }));
   if (!step) return null;
   const host = step.providerId;
+  const entry = view.hosts.find((item) => item.host === host);
+  const github = (entry?.server?.kind ?? kindByName(host)) === "github";
   return (
     <SignInStep
       flow={step}
@@ -510,7 +513,7 @@ export function ForgeSignInStep({
       onNewCode={() => onRetry(host)}
       onRetry={() => onRetry(host)}
     >
-      {githubCli && <GitHubCliLine address={host} />}
+      {github && <GitHubCliLine address={host} installed={githubCli} />}
     </SignInStep>
   );
 }
