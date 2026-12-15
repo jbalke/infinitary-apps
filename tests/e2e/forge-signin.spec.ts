@@ -32,7 +32,7 @@ import { type GitHubStub, STUB_LOGIN, STUB_USER_CODE } from "./githubStub";
 import type { LaunchedApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { regionShot } from "./pictures";
+import { heroShot, regionShot } from "./pictures";
 import { putInLine } from "./rails";
 import { readSavedData } from "./savedData";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
@@ -576,7 +576,7 @@ test("GitHub CLI's sign-in lacking scopes: the row names them and the command, u
     forgeCliScopesText("github.com", ["workflow", "read:org"]),
   );
   await expect(row).toContainText("gh auth refresh --hostname github.com -s workflow,read:org");
-  await regionShot(row, test.info().outputPath("forge-signin-github-cli-missing-scopes.png"));
+  await heroShot(launched.app, page, { region: row, name: "github-cli-sign-in-warnings" });
   github.setUserScopes(undefined);
   await row.getByRole("button", { name: m.settingsIntegrationsActionsLabel({ name: "GitHub" }) }).click();
   await page.getByRole("menuitem", { name: m.settingsIntegrationsCheckNow() }).click();

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "github-cli-sign-in-warnings",
+      "kind": "improvement",
+      "title": "GitHub sign-in says what is missing and which organization blocks it",
+      "body": "Use GitHub CLI now shows even when GitHub CLI is not installed, with where to get it, and Infinitary looks for it again each time you open Settings. When GitHub CLI is not signed in, or its sign-in lacks a permission Infinitary uses, the GitHub row gives the exact command to run. When an organization keeps your GitHub sign-in out, the row names it: single sign-on comes with an Authorize on GitHub button, and an organization that blocks apps like Infinitary suggests Use GitHub CLI instead.",
+      "area": "settings",
+      "picture": {
+        "dark": "github-cli-sign-in-warnings-dark.webp",
+        "light": "github-cli-sign-in-warnings-light.webp",
+        "alt": "Settings, Integrations, a GitHub row signed in through GitHub CLI with a warning naming the missing workflow and read:org scopes and the gh auth refresh command that adds them"
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -310,11 +310,15 @@ GitHub lists GitHub CLI among the GitHub-owned apps a person may authorize even 
 It is a third way inside the one sign-in store, so everything above `ForgeSignIns.token` - the forges, the gateway, the workflow tools, the panels, the crew's tools and the first mate's facts - is unchanged.
 
 - **Finding it** (`githubCli.ts`): GitHub CLI on the search path the app captured (`keptProgramLookup` over `hostEnv()`), never installed or updated by the app.
-  The answer is kept, since the sign-in list asks on every build: looked up again at once when the search path changes, and otherwise checked again off the main thread once it is a minute old.
+  The answer is kept, since the sign-in list asks on every build: looked up again at once when the search path changes, checked again off the main thread once it is a minute old, and checked again at once each time Settings reads the sign-ins (`inf:forges:list`, `ForgeSignIns.lookForCli`), so a GitHub CLI installed since shows without a restart.
   `INFINITARY_GITHUB_CLI` stands in for it in dev and e2e only - a program's path, or `none` - and the e2e launcher sets `none`, so no test finds the one installed on the Mac it runs on.
-- **Choosing it** (`ForgeSignIns.signInWithCli`, `inf:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, shown only while GitHub CLI is found (`ForgesView.githubCli`); nothing asks GitHub CLI until the click.
+- **Choosing it** (`ForgeSignIns.signInWithCli`, `inf:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, always shown (`GitHubCliLine`); nothing asks GitHub CLI until the click.
+  While GitHub CLI is not found (`ForgesView.githubCli` absent), its button is off and the line says "GitHub CLI is not installed. Install it from https://cli.github.com" (`forgeCliMissingText`).
   The core asks `gh auth token --hostname <host>` and the host who that is (`GET /user`), and keeps only a sign-in the host answers for.
-  GitHub CLI holding no sign-in is `none`, a missing program `missing`, a 401 or 403 `refused`, no answer `unreachable`; Settings says each in `forgeCliProblemText`'s words.
+  GitHub CLI holding no sign-in is `none`, a missing program `missing`, a 401 or 403 `refused`, no answer `unreachable`; Settings says each in `forgeCliProblemText`'s words, and `none` names the command that signs GitHub CLI in, `gh auth login --hostname <host>`.
+- **Its scopes**: the file keeps the scopes GitHub named for the sign-in (`X-OAuth-Scopes`), read again on each health read, so Check now sees a `gh auth refresh`.
+  A sign-in through GitHub CLI that lacks one of the app's own `repo`, `workflow` and `read:org` (`write:org` or `admin:org` count as `read:org`) still signs in, and its row warns with the missing scopes and `gh auth refresh --hostname <host> -s <missing>` (`missingGitHubScopes`, `ForgeSignInView.missingScopes`, `forgeCliScopesText`).
+  A token GitHub names no scopes for, such as a fine-grained or `GH_TOKEN` one, is not checked.
 - **The file**: `{ scopes, login, createdAt, way: "cli", program }`, with `kind` and `gitUser` for a GitHub Enterprise host - never GitHub CLI's token.
   The health log dates it (`signed in through GitHub CLI, answered 200`).
 - **The token** (`ForgeSignIns.token`): asked of the program the file names at the moment a sign-in is needed, kept `GITHUB_CLI_KEPT_MS` (a minute) so a burst of requests asks once, and dropped on a refused request.
@@ -326,7 +330,18 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
 - **Its row** reads "GitHub · octo" over "clones and pushes · through GitHub CLI · 2 actions"; "Sign out and remove" deletes the app's file only, and GitHub CLI stays signed in for the person's own use.
 - **The owner's earlier verdict**, "ignore any GitHub sign-in already on the Mac", stays the default: GitHub CLI is asked only for a host whose sign-in the person chose to make through it (`tests/e2e/forge-seam.spec.ts` keeps asserting that nothing else asks it).
 - **On a computer that runs work**: its own GitHub row offers the same line, and that computer asks its own GitHub CLI ("A computer's own sign-in" below).
-- **Not yet**: the row does not say which of the app's three scopes GitHub CLI's sign-in lacks; and the app cannot tell a blocked organization from a missing repository.
+
+### An organization that keeps a sign-in out
+
+GitHub says so in two ways, and the app reads only these: a 403 whose message names the organization's OAuth app access restriction, and a 403 whose `X-GitHub-SSO` header reads `required; url=<page>`, SAML single sign-on the sign-in was not authorized for.
+Any other 403, and every 404, keeps its usual meaning: nothing guesses a block.
+
+- **Reading it** (`orgBlockOf` in `providers/github/failures.ts`): the 403 becomes `ForgeOrgBlocked`, a `permission` failure carrying the organization's login and the single sign-on page, and `GitHubForge` tells `ForgeSignIns.orgBlocked`, as a 401 tells `rejected`.
+- **Keeping it**: in memory, per host, for the sign-in on file when GitHub said it, at most four organizations; a new sign-in or a sign-out forgets it.
+  The single sign-on page is kept only as an https address on the host itself.
+- **Saying it**: the host's row names each organization (`ForgeSignInView.orgBlocks`, `forgeOrgBlockText`): single sign-on with an "Authorize on GitHub" button that opens GitHub's page, or the OAuth app restriction, which for the app's own sign-in suggests signing in again with Use GitHub CLI.
+- **Add project**: git says only that a repository was not found, so when a clone from a GitHub host the app is signed in to fails, the core reads the repository once through the API (`findProject`); a block fails the add with the organization's name and, for single sign-on, GitHub's page.
+- **Not yet**: a computer that runs work reads no GitHub API, so its own rows name no organization.
 
 ## GitLab sign-in and projects
 
