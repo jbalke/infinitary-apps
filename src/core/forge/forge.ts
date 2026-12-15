@@ -310,6 +310,23 @@ export class ForgeError extends Error {
 }
 
 /**
+ * An organization keeps a GitHub sign-in out, by GitHub's own answer: its
+ * OAuth app access restriction, or SAML single sign-on the sign-in was not
+ * authorized for, with GitHub's page that authorizes it (`sso`).
+ */
+export type ForgeOrgBlock = { org: string; sso?: string | undefined };
+
+export class ForgeOrgBlocked extends ForgeError {
+  constructor(
+    message: string,
+    readonly block: ForgeOrgBlock,
+  ) {
+    super("permission", message);
+    this.name = "ForgeOrgBlocked";
+  }
+}
+
+/**
  * GitHub answered a read with a redirect to a repository by its number,
  * which is how it answers an address a repository moved or was renamed
  * from. The gateway follows no redirect; `path` is where it pointed,

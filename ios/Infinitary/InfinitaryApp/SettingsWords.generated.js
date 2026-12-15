@@ -22836,6 +22836,12 @@ ${events}` : prompt;
     definition: customHomeConnectionSchema
   });
   const forgeSignInStateSchema = _enum(["ok", "needs_reauth", "unavailable", "unknown"]);
+  const forgeMissingScopesSchema = array(string().min(1).max(64)).max(8);
+  const FORGE_ORG_BLOCKS_MAX = 4;
+  const forgeOrgBlockSchema = object({
+    org: string().min(1).max(39),
+    sso: string().url().max(2048).optional()
+  }).strict();
   const forgeServerViewSchema = object({
     kind: string().min(1).max(32),
     name: string().min(1).max(64),
@@ -22869,7 +22875,11 @@ ${events}` : prompt;
     applicationId: string().max(256).optional(),
     server: forgeServerViewSchema.optional(),
     /** The sign-in is GitHub CLI's, asked each time it is needed; absent for the app's own. */
-    way: _enum(["cli"]).optional()
+    way: _enum(["cli"]).optional(),
+    /** The scopes the app asks for that GitHub CLI's sign-in lacks; absent when it lacks none or reports none. */
+    missingScopes: forgeMissingScopesSchema.optional(),
+    /** Organizations GitHub said keep this sign-in out, each with its single sign-on page when that is the reason. */
+    orgBlocks: array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional()
   }).strict();
   const forgeHostViewSchema = object({
     host: string().min(1).max(253),
@@ -23007,6 +23017,10 @@ ${events}` : prompt;
         since: number().int().nonnegative(),
         /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */
         way: literal("cli").optional(),
+        /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-sign-in-warnings`). */
+        missingScopes: forgeMissingScopesSchema.optional(),
+        /** Organizations GitHub said keep its sign-in out (`github-sign-in-warnings`). */
+        orgBlocks: array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional(),
         /** A host on the person's own server, or GitLab: its kind (`computer-forge-servers`). */
         server: forgeServerViewSchema.optional(),
         /** The public Application ID a GitLab browser sign-in used there; never a secret. */

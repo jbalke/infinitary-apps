@@ -1347,6 +1347,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
   },
+  "src/shared/forges.ts": {
+    FORGE_ORG_BLOCKS_MAX:
+      "the row names the 4 organizations GitHub named last; an earlier one is named again at its next refusal",
+  },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",
   },

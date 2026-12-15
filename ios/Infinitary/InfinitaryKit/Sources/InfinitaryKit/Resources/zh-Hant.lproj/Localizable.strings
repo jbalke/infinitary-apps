@@ -5123,6 +5123,11 @@
 "settingsForgeBrowserStepScopes" = "關閉 %2$@，並選取 %1$@ 和 %3$@。這樣 Infinitary 才能讀取你的專案，並推送和合併變更。";
 "settingsForgeCancel" = "取消";
 "settingsForgeChecking" = "正在檢查…";
+"settingsForgeCliMissingScopes" = "GitHub CLI 的登入缺少 %2$@。請執行 %1$@，然後選擇「立即檢查」。";
+"settingsForgeCliNotInstalled" = "尚未安裝 GitHub CLI。請從 %1$@ 安裝";
+"settingsForgeCliNotInstalledOn" = "%2$@尚未安裝 GitHub CLI。請從 %1$@ 安裝";
+"settingsForgeCliSignInAgain" = "請執行 %1$@ 重新登入 GitHub CLI，然後選擇「立即檢查」。";
+"settingsForgeCliSignInFirst" = "GitHub CLI 尚未登入 %2$@。請執行 %1$@，然後再試一次。";
 "settingsForgeCodeExpired" = "代碼已過期。";
 "settingsForgeCommitChange" = "變更";
 "settingsForgeCommitChangeLabel" = "變更透過 %1$@（%2$@）提交的身分";
@@ -5140,6 +5145,11 @@
 "settingsForgeMakeKey" = "在 %1$@ 上產生金鑰";
 "settingsForgeNewCode" = "取得新代碼";
 "settingsForgeNotSignedIn" = "尚未登入 %1$@";
+"settingsForgeOrgRestricted" = "%1$@ 組織不允許這個 GitHub 登入。";
+"settingsForgeOrgRestrictedUseCli" = "%1$@ 組織不允許 Infinitary 自己的 GitHub 登入。請登出，然後透過「Use GitHub CLI」登入。";
+"settingsForgeOrgSso" = "%1$@ 組織要求這個 GitHub 登入使用單一登入（SSO）。請在 GitHub 上授權，然後再試一次。";
+"settingsForgeOrgSsoAt" = "%1$@ 組織要求這個 GitHub 登入使用單一登入（SSO）。請在 %2$@ 授權，然後再試一次。";
+"settingsForgeOrgSsoAuthorize" = "在 GitHub 上授權";
 "settingsForgeRowActions" = "%1$@ 動作（%2$@）";
 "settingsForgeServerOn" = "%1$@（%2$@）";
 "settingsForgeSignIn" = "登入";

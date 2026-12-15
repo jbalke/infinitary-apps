@@ -6151,6 +6151,11 @@
     <string name="settingsForgeBrowserStepScopes">Desactiva %2$s y selecciona %1$s y %3$s. Así Infinitary puede leer tus proyectos, insertar cambios y fusionarlos.</string>
     <string name="settingsForgeCancel">Cancelar</string>
     <string name="settingsForgeChecking">Comprobando...</string>
+    <string name="settingsForgeCliMissingScopes">Al inicio de sesión de GitHub CLI le falta %2$s. Ejecuta %1$s y luego elige Comprobar ahora.</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI no está instalado. Instálalo desde %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI no está instalado %2$s. Instálalo desde %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Vuelve a iniciar sesión en GitHub CLI con %1$s y elige Comprobar ahora.</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI no tiene sesión iniciada en %2$s. Ejecuta %1$s y vuelve a intentarlo.</string>
     <string name="settingsForgeCodeExpired">El código caducó.</string>
     <string name="settingsForgeCommitChange">Cambiar</string>
     <string name="settingsForgeCommitChangeLabel">Cambiar quién confirma con %1$s %2$s</string>
@@ -6168,6 +6173,11 @@
     <string name="settingsForgeMakeKey">Crear una clave en %1$s</string>
     <string name="settingsForgeNewCode">Obtener un código nuevo</string>
     <string name="settingsForgeNotSignedIn">sin sesión iniciada en %1$s</string>
+    <string name="settingsForgeOrgRestricted">La organización %1$s no permite este inicio de sesión de GitHub.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">La organización %1$s no permite el inicio de sesión de GitHub propio de Infinitary. Cierra sesión y vuelve a iniciarla con «Use GitHub CLI».</string>
+    <string name="settingsForgeOrgSso">La organización %1$s exige el inicio de sesión único (SSO) para este inicio de sesión de GitHub. Autorízalo en GitHub y vuelve a intentarlo.</string>
+    <string name="settingsForgeOrgSsoAt">La organización %1$s exige el inicio de sesión único (SSO) para este inicio de sesión de GitHub. Autorízalo en %2$s y vuelve a intentarlo.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Autorizar en GitHub</string>
     <string name="settingsForgeRowActions">Acciones de %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Iniciar sesión</string>

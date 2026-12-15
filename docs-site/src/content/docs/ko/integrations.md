@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ description: GitHub, GitLab, Bitbucket, Google, MCP 서버를 연결해 일등�
 Infinitary가 이 로그인으로 프로젝트를 복제하고 변경을 제안하는 방법은 [프로젝트](/ko/projects/#your-github-gitlab-or-bitbucket-sign-in)를 보세요.
 
 - **GitHub**: 브라우저의 GitHub 페이지에 코드를 입력해요.
-  이 컴퓨터에 GitHub CLI가 있고 조직이 Infinitary 같은 앱을 막는다면, **GitHub CLI 사용**이 GitHub CLI에 이미 있는 로그인을 써요.
+  조직이 Infinitary 같은 앱을 막는다면, **GitHub CLI 사용**이 GitHub CLI에 이미 있는 로그인을 써요.
+  [cli.github.com](https://cli.github.com)에서 GitHub CLI를 설치하기 전까지는 꺼져 있어요. Infinitary는 설정을 열 때마다 GitHub CLI를 다시 찾아요.
+  GitHub CLI에 로그인되어 있지 않다면 `gh auth login --hostname github.com`을 실행한 뒤 다시 시도하세요.
+  그 로그인에 Infinitary가 쓰는 권한이 없으면, GitHub 행이 그 권한과 함께 권한을 추가하는 `gh auth refresh` 명령을 알려 줘요. 그런 다음 **지금 확인**을 누르세요.
+  조직이 GitHub 로그인을 막고 있으면 행에 그 조직이 나와요. 싱글 사인온(SSO)이라면 **GitHub에서 승인**이 GitHub 페이지를 열어 허용할 수 있게 해요.
 - **GitLab**: gitlab.com이나 선장님의 GitLab 서버에서, 브라우저로 로그인하거나 키를 붙여 넣어요.
 - **GitHub Enterprise**: 선장님의 서버에서 키를 만들어 여기에 붙여 넣어요.
 - **Bitbucket**: Atlassian 계정에서 API 토큰을 만들어 bitbucket.org용으로 여기에 붙여 넣어요.

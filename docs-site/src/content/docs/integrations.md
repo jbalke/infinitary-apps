@@ -41,7 +41,11 @@ Your sign-in to where your projects live is kept here.
 See [Projects](/projects/#your-github-gitlab-or-bitbucket-sign-in) for how Infinitary uses it to clone a project and offer its changes.
 
 - **GitHub**: you enter a code on GitHub's page in your browser.
-  If GitHub CLI is on this computer and your organization blocks apps like Infinitary, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
+  If your organization blocks apps like Infinitary, **Use GitHub CLI** uses the sign-in GitHub CLI already holds.
+  It is off until GitHub CLI is installed from [cli.github.com](https://cli.github.com); Infinitary looks for it again each time you open Settings.
+  If GitHub CLI is not signed in, run `gh auth login --hostname github.com`, then try again.
+  If its sign-in lacks a permission Infinitary uses, the GitHub row names it with the `gh auth refresh` command that adds it, then **Check now**.
+  When an organization keeps your GitHub sign-in out, the row names the organization: for single sign-on, **Authorize on GitHub** opens GitHub's page to allow it.
 - **GitLab**: you sign in in your browser or paste a key, on gitlab.com or on your own GitLab server.
 - **GitHub Enterprise**: you make a key on your own server and paste it here.
 - **Bitbucket**: you make an API token on your Atlassian account and paste it here, for bitbucket.org.

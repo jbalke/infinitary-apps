@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ Seu login no lugar onde seus projetos ficam é guardado aqui.
 Veja em [Projetos](/pt-br/projects/#your-github-gitlab-or-bitbucket-sign-in) como o Infinitary o usa para clonar um projeto e oferecer as alterações dele.
 
 - **GitHub**: você digita um código na página do GitHub no seu navegador.
-  Se o GitHub CLI estiver neste computador e a sua organização bloquear apps como o Infinitary, **Usar o GitHub CLI** usa o login que o GitHub CLI já tem.
+  Se a sua organização bloquear apps como o Infinitary, **Usar o GitHub CLI** usa o login que o GitHub CLI já tem.
+  Ele fica desativado até o GitHub CLI ser instalado a partir de [cli.github.com](https://cli.github.com); o Infinitary procura por ele de novo sempre que você abre os Ajustes.
+  Se o GitHub CLI não estiver com login feito, rode `gh auth login --hostname github.com` e tente de novo.
+  Se faltar ao login dele uma permissão que o Infinitary usa, a linha do GitHub mostra qual é, com o comando `gh auth refresh` que a adiciona; depois clique em **Verificar agora**.
+  Quando uma organização barra o seu login do GitHub, a linha mostra a organização: para logon único (SSO), **Autorizar no GitHub** abre a página do GitHub para permitir o acesso.
 - **GitLab**: você faz login no navegador ou cola uma chave, no gitlab.com ou no seu próprio servidor GitLab.
 - **GitHub Enterprise**: você cria uma chave no seu próprio servidor e a cola aqui.
 - **Bitbucket**: você cria um token de API na sua conta da Atlassian e o cola aqui, para o bitbucket.org.

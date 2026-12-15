@@ -23,6 +23,8 @@ import {
   ForgeError,
   type ForgeLocation,
   ForgeMovedError,
+  type ForgeOrgBlock,
+  ForgeOrgBlocked,
   type ForgeProject,
   type ForgePull,
   type ForgePullComment,
@@ -117,6 +119,8 @@ export type GitHubForgeOptions = {
    * look, the health read is the proof.
    */
   onSignInRejected?: () => void;
+  /** GitHub said an organization keeps the sign-in out (`ForgeOrgBlocked`). */
+  onOrgBlocked?: (block: ForgeOrgBlock) => void;
   apiBaseUrl?: string;
   fetch?: typeof fetch;
   /** The wait between reads of an asynchronous merge's result; a test's stand-in skips it. */
@@ -1452,7 +1456,11 @@ export class GitHubForge implements Forge {
     observedStatus?.(response.status);
     const text = await response.text();
     if (response.status === 401) this.options.onSignInRejected?.();
-    if (!response.ok) throw failureOf(response, method, path, text);
+    if (!response.ok) {
+      const failure = failureOf(response, method, path, text);
+      if (failure instanceof ForgeOrgBlocked) this.options.onOrgBlocked?.(failure.block);
+      throw failure;
+    }
     return text ? (JSON.parse(text) as unknown) : null;
   }
 }

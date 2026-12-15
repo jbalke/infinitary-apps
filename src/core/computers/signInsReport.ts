@@ -138,7 +138,7 @@ function accountListOf(
  */
 export function computerForgesOf(view: ForgesView): ComputerForges {
   return {
-    signIns: view.signIns.map(({ projects: _here, ...row }) => row),
+    signIns: view.signIns.map(({ projects: _here, orgBlocks: _homeOnly, ...row }) => row),
     hosts: view.hosts,
     ...(view.servers?.length ? { servers: view.servers } : {}),
     ...(view.githubCli ? { githubCli: true } : {}),

@@ -5741,6 +5741,11 @@
     <string name="settingsForgeBrowserStepScopes">Tắt %2$s, sau đó chọn %1$s và %3$s. Các quyền này cho phép Infinitary đọc dự án, đẩy lên và gộp thay đổi của bạn.</string>
     <string name="settingsForgeCancel">Hủy</string>
     <string name="settingsForgeChecking">Đang kiểm tra…</string>
+    <string name="settingsForgeCliMissingScopes">Đăng nhập của GitHub CLI thiếu %2$s. Hãy chạy %1$s rồi chọn Kiểm tra ngay.</string>
+    <string name="settingsForgeCliNotInstalled">Chưa cài GitHub CLI. Hãy cài từ %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">Chưa cài GitHub CLI %2$s. Hãy cài từ %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Hãy đăng nhập lại GitHub CLI bằng %1$s, rồi chọn Kiểm tra ngay.</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI chưa đăng nhập vào %2$s. Hãy chạy %1$s rồi thử lại.</string>
     <string name="settingsForgeCodeExpired">Mã đã hết hạn.</string>
     <string name="settingsForgeCommitChange">Đổi</string>
     <string name="settingsForgeCommitChangeLabel">Đổi người commit qua %1$s %2$s</string>
@@ -5758,6 +5763,11 @@
     <string name="settingsForgeMakeKey">Tạo khóa trên %1$s</string>
     <string name="settingsForgeNewCode">Lấy mã mới</string>
     <string name="settingsForgeNotSignedIn">chưa đăng nhập vào %1$s</string>
+    <string name="settingsForgeOrgRestricted">Tổ chức %1$s không cho phép đăng nhập GitHub này.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">Tổ chức %1$s không cho phép đăng nhập GitHub riêng của Infinitary. Hãy đăng xuất rồi đăng nhập bằng “Use GitHub CLI”.</string>
+    <string name="settingsForgeOrgSso">Tổ chức %1$s yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền trên GitHub rồi thử lại.</string>
+    <string name="settingsForgeOrgSsoAt">Tổ chức %1$s yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền tại %2$s rồi thử lại.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Cấp quyền trên GitHub</string>
     <string name="settingsForgeRowActions">Tác vụ cho %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Đăng nhập</string>

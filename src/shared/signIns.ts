@@ -35,6 +35,7 @@ import {
   forgeCliSignInResultSchema,
   forgeKeySignInResultSchema,
   forgeKeySignInSchema,
+  forgeMissingScopesSchema,
   forgeServerViewSchema,
   forgeSignInStateSchema,
 } from "./forges";
@@ -104,6 +105,8 @@ export const computerForgesSchema = z.object({
       since: z.number().int().nonnegative(),
       /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */
       way: z.literal("cli").optional(),
+      /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-sign-in-warnings`). */
+      missingScopes: forgeMissingScopesSchema.optional(),
       /** A host on the person's own server, or GitLab: its kind (`computer-forge-servers`). */
       server: forgeServerViewSchema.optional(),
       /** The public Application ID a GitLab browser sign-in used there; never a secret. */

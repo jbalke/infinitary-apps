@@ -143217,6 +143217,169 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking...`;
   }
+  function settingsForgeCliMissingScopes(input2) {
+    const command = input2.command;
+    const scopes = input2.scopes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينقص تسجيلَ دخول GitHub CLI ${scopes}. شغّل ${command}، ثم اختر «التحقق الآن».`;
+      case "de":
+        return `Der Anmeldung von GitHub CLI fehlt ${scopes}. Führ ${command} aus und wähl dann „Jetzt prüfen“.`;
+      case "es":
+        return `Al inicio de sesión de GitHub CLI le falta ${scopes}. Ejecuta ${command} y luego elige Comprobar ahora.`;
+      case "fr":
+        return `Il manque ${scopes} à la connexion de GitHub CLI. Exécutez ${command}, puis choisissez Vérifier maintenant.`;
+      case "ja":
+        return `GitHub CLI のサインインに ${scopes} がありません。${command} を実行してから、「今すぐ確認」を選んでください。`;
+      case "ko":
+        return `GitHub CLI 로그인에 ${scopes}이(가) 없어요. ${command}을(를) 실행한 다음 지금 확인을 고르세요.`;
+      case "pt-BR":
+        return `Falta ${scopes} no login do GitHub CLI. Execute ${command} e escolha Verificar agora.`;
+      case "ru":
+        return `Во входе GitHub CLI не хватает ${scopes}. Выполните ${command}, затем выберите «Проверить сейчас».`;
+      case "vi":
+        return `Đăng nhập của GitHub CLI thiếu ${scopes}. Hãy chạy ${command} rồi chọn Kiểm tra ngay.`;
+      case "zh-Hans":
+        return `GitHub CLI 的登录缺少 ${scopes}。请运行 ${command}，然后选择“立即检查”。`;
+      case "zh-Hant":
+        return `GitHub CLI 的登入缺少 ${scopes}。請執行 ${command}，然後選擇「立即檢查」。`;
+      case "en-XA":
+        return `[ĜîţĤûƀ ÇĻÎ'š šîĝñ-îñ ļáçķš ${scopes}. Ŕûñ ${command}, ţĥéñ çĥööšé Çĥéçķ ñöŵ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub CLI's sign-in lacks ‬${scopes}‮. Run ‬${command}‮, then choose Check now.‬`;
+    }
+    return `GitHub CLI's sign-in lacks ${scopes}. Run ${command}, then choose Check now.`;
+  }
+  function settingsForgeCliNotInstalled(input2) {
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `GitHub CLI غير مثبّت. ثبّته من ${url}`;
+      case "de":
+        return `GitHub CLI ist nicht installiert. Installier es über ${url}`;
+      case "es":
+        return `GitHub CLI no está instalado. Instálalo desde ${url}`;
+      case "fr":
+        return `GitHub CLI n’est pas installé. Installez-le depuis ${url}`;
+      case "ja":
+        return `GitHub CLI がインストールされていません。${url} からインストールしてください`;
+      case "ko":
+        return `GitHub CLI가 설치되어 있지 않아요. ${url}에서 설치하세요`;
+      case "pt-BR":
+        return `O GitHub CLI não está instalado. Instale-o em ${url}`;
+      case "ru":
+        return `GitHub CLI не установлен. Установите его с ${url}`;
+      case "vi":
+        return `Chưa cài GitHub CLI. Hãy cài từ ${url}`;
+      case "zh-Hans":
+        return `未安装 GitHub CLI。请从 ${url} 安装`;
+      case "zh-Hant":
+        return `尚未安裝 GitHub CLI。請從 ${url} 安裝`;
+      case "en-XA":
+        return `[ĜîţĤûƀ ÇĻÎ îš ñöţ îñšţáļļéð. Îñšţáļļ îţ ƒŕöɱ ${url} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub CLI is not installed. Install it from ‬${url}`;
+    }
+    return `GitHub CLI is not installed. Install it from ${url}`;
+  }
+  function settingsForgeCliNotInstalledOn(input2) {
+    const url = input2.url;
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `GitHub CLI غير مثبّت ${where}. ثبّته من ${url}`;
+      case "de":
+        return `GitHub CLI ist ${where} nicht installiert. Installier es über ${url}`;
+      case "es":
+        return `GitHub CLI no está instalado ${where}. Instálalo desde ${url}`;
+      case "fr":
+        return `GitHub CLI n’est pas installé ${where}. Installez-le depuis ${url}`;
+      case "ja":
+        return `GitHub CLI が${where}インストールされていません。${url} からインストールしてください`;
+      case "ko":
+        return `${where} GitHub CLI가 설치되어 있지 않아요. ${url}에서 설치하세요`;
+      case "pt-BR":
+        return `O GitHub CLI não está instalado ${where}. Instale-o em ${url}`;
+      case "ru":
+        return `GitHub CLI не установлен ${where}. Установите его с ${url}`;
+      case "vi":
+        return `Chưa cài GitHub CLI ${where}. Hãy cài từ ${url}`;
+      case "zh-Hans":
+        return `${where}未安装 GitHub CLI。请从 ${url} 安装`;
+      case "zh-Hant":
+        return `${where}尚未安裝 GitHub CLI。請從 ${url} 安裝`;
+      case "en-XA":
+        return `[ĜîţĤûƀ ÇĻÎ îš ñöţ îñšţáļļéð ${where}. Îñšţáļļ îţ ƒŕöɱ ${url} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub CLI is not installed ‬${where}‮. Install it from ‬${url}`;
+    }
+    return `GitHub CLI is not installed ${where}. Install it from ${url}`;
+  }
+  function settingsForgeCliSignInAgain(input2) {
+    const command = input2.command;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل الدخول إلى GitHub CLI مجددًا باستخدام ${command}، ثم اختر التحقق الآن.`;
+      case "de":
+        return `Melde GitHub CLI mit ${command} erneut an und wähl dann Jetzt prüfen.`;
+      case "es":
+        return `Vuelve a iniciar sesión en GitHub CLI con ${command} y elige Comprobar ahora.`;
+      case "fr":
+        return `Reconnectez GitHub CLI avec ${command}, puis choisissez Vérifier maintenant.`;
+      case "ja":
+        return `${command} を実行して GitHub CLI にもう一度サインインしてから、「今すぐ確認」を選んでください。`;
+      case "ko":
+        return `${command}을(를) 실행해 GitHub CLI에 다시 로그인한 다음 지금 확인을 선택하세요.`;
+      case "pt-BR":
+        return `Faça login de novo no GitHub CLI com ${command} e escolha Verificar agora.`;
+      case "ru":
+        return `Снова войдите в GitHub CLI командой ${command}, затем выберите «Проверить сейчас».`;
+      case "vi":
+        return `Hãy đăng nhập lại GitHub CLI bằng ${command}, rồi chọn Kiểm tra ngay.`;
+      case "zh-Hans":
+        return `请运行 ${command} 重新登录 GitHub CLI，然后选择“立即检查”。`;
+      case "zh-Hant":
+        return `請執行 ${command} 重新登入 GitHub CLI，然後選擇「立即檢查」。`;
+      case "en-XA":
+        return `[Šîĝñ îñ ţö ĜîţĤûƀ ÇĻÎ áĝáîñ ŵîţĥ ${command}, ţĥéñ Çĥéçķ ñöŵ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in to GitHub CLI again with ‬${command}‮, then Check now.‬`;
+    }
+    return `Sign in to GitHub CLI again with ${command}, then Check now.`;
+  }
+  function settingsForgeCliSignInFirst(input2) {
+    const command = input2.command;
+    const host = input2.host;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يسجّل GitHub CLI الدخول إلى ${host}. شغّل ${command}، ثم حاول مجددًا.`;
+      case "de":
+        return `GitHub CLI ist nicht bei ${host} angemeldet. Führ ${command} aus und versuch es dann erneut.`;
+      case "es":
+        return `GitHub CLI no tiene sesión iniciada en ${host}. Ejecuta ${command} y vuelve a intentarlo.`;
+      case "fr":
+        return `GitHub CLI n’est pas connecté à ${host}. Exécutez ${command}, puis réessayez.`;
+      case "ja":
+        return `GitHub CLI が ${host} にサインインしていません。${command} を実行してから、もう一度お試しください。`;
+      case "ko":
+        return `GitHub CLI가 ${host}에 로그인하지 않았어요. ${command}을(를) 실행한 다음 다시 시도하세요.`;
+      case "pt-BR":
+        return `O GitHub CLI não fez login no ${host}. Execute ${command} e tente de novo.`;
+      case "ru":
+        return `GitHub CLI не выполнил вход в ${host}. Выполните ${command} и попробуйте снова.`;
+      case "vi":
+        return `GitHub CLI chưa đăng nhập vào ${host}. Hãy chạy ${command} rồi thử lại.`;
+      case "zh-Hans":
+        return `GitHub CLI 未登录 ${host}。请运行 ${command}，然后重试。`;
+      case "zh-Hant":
+        return `GitHub CLI 尚未登入 ${host}。請執行 ${command}，然後再試一次。`;
+      case "en-XA":
+        return `[ĜîţĤûƀ ÇĻÎ îš ñöţ šîĝñéð îñ ţö ${host}. Ŕûñ ${command}, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮GitHub CLI is not signed in to ‬${host}‮. Run ‬${command}‮, then try again.‬`;
+    }
+    return `GitHub CLI is not signed in to ${host}. Run ${command}, then try again.`;
+  }
   function settingsForgeCodeExpired() {
     switch (currentLanguage()) {
       case "ar":
@@ -143750,6 +143913,166 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮not signed in to ‬${host}`;
     }
     return `not signed in to ${host}`;
+  }
+  function settingsForgeOrgRestricted(input2) {
+    const org = input2.org;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح المؤسسة ${org} بتسجيل دخول GitHub هذا.`;
+      case "de":
+        return `Die Organisation ${org} erlaubt diese GitHub-Anmeldung nicht.`;
+      case "es":
+        return `La organización ${org} no permite este inicio de sesión de GitHub.`;
+      case "fr":
+        return `L’organisation ${org} n’autorise pas cette connexion GitHub.`;
+      case "ja":
+        return `${org} 組織はこの GitHub サインインを許可していません。`;
+      case "ko":
+        return `${org} 조직에서 이 GitHub 로그인을 허용하지 않아요.`;
+      case "pt-BR":
+        return `A organização ${org} não permite este login do GitHub.`;
+      case "ru":
+        return `Организация ${org} не разрешает этот вход в GitHub.`;
+      case "vi":
+        return `Tổ chức ${org} không cho phép đăng nhập GitHub này.`;
+      case "zh-Hans":
+        return `${org} 组织不允许此 GitHub 登录。`;
+      case "zh-Hant":
+        return `${org} 組織不允許這個 GitHub 登入。`;
+      case "en-XA":
+        return `[Ţĥé ${org} öŕĝáñîžáţîöñ ðöéš ñöţ áļļöŵ ţĥîš ĜîţĤûƀ šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${org}‮ organization does not allow this GitHub sign-in.‬`;
+    }
+    return `The ${org} organization does not allow this GitHub sign-in.`;
+  }
+  function settingsForgeOrgRestrictedUseCli(input2) {
+    const org = input2.org;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تسمح المؤسسة ${org} بتسجيل دخول GitHub الخاص بـ Infinitary. سجّل الخروج، ثم سجّل الدخول عبر «Use GitHub CLI».`;
+      case "de":
+        return `Die Organisation ${org} erlaubt die eigene GitHub-Anmeldung von Infinitary nicht. Melde dich ab und dann mit „Use GitHub CLI“ wieder an.`;
+      case "es":
+        return `La organización ${org} no permite el inicio de sesión de GitHub propio de Infinitary. Cierra sesión y vuelve a iniciarla con «Use GitHub CLI».`;
+      case "fr":
+        return `L’organisation ${org} n’autorise pas la connexion GitHub propre à Infinitary. Déconnectez-vous, puis reconnectez-vous avec « Use GitHub CLI ».`;
+      case "ja":
+        return `${org} 組織は Infinitary 自身の GitHub サインインを許可していません。サインアウトしてから、「Use GitHub CLI」でサインインしてください。`;
+      case "ko":
+        return `${org} 조직에서 Infinitary 자체 GitHub 로그인을 허용하지 않아요. 로그아웃한 다음 “Use GitHub CLI”로 로그인하세요.`;
+      case "pt-BR":
+        return `A organização ${org} não permite o login do GitHub do próprio Infinitary. Saia e faça login de novo com “Use GitHub CLI”.`;
+      case "ru":
+        return `Организация ${org} не разрешает собственный вход Infinitary в GitHub. Выйдите, затем войдите через «Use GitHub CLI».`;
+      case "vi":
+        return `Tổ chức ${org} không cho phép đăng nhập GitHub riêng của Infinitary. Hãy đăng xuất rồi đăng nhập bằng “Use GitHub CLI”.`;
+      case "zh-Hans":
+        return `${org} 组织不允许 Infinitary 自己的 GitHub 登录。请退出登录，然后通过“Use GitHub CLI”登录。`;
+      case "zh-Hant":
+        return `${org} 組織不允許 Infinitary 自己的 GitHub 登入。請登出，然後透過「Use GitHub CLI」登入。`;
+      case "en-XA":
+        return `[Ţĥé ${org} öŕĝáñîžáţîöñ ðöéš ñöţ áļļöŵ Îñƒîñîţáŕý'š öŵñ ĜîţĤûƀ šîĝñ-îñ. Šîĝñ öûţ, ţĥéñ šîĝñ îñ ŵîţĥ Ûšé ĜîţĤûƀ ÇĻÎ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${org}‮ organization does not allow Infinitary's own GitHub sign-in. Sign out, then sign in with Use GitHub CLI.‬`;
+    }
+    return `The ${org} organization does not allow Infinitary's own GitHub sign-in. Sign out, then sign in with Use GitHub CLI.`;
+  }
+  function settingsForgeOrgSso(input2) {
+    const org = input2.org;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشترط المؤسسة ${org} تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على GitHub، ثم حاول مجددًا.`;
+      case "de":
+        return `Die Organisation ${org} verlangt für diese GitHub-Anmeldung Single Sign-On (SSO). Autorisier sie auf GitHub und versuch es dann erneut.`;
+      case "es":
+        return `La organización ${org} exige el inicio de sesión único (SSO) para este inicio de sesión de GitHub. Autorízalo en GitHub y vuelve a intentarlo.`;
+      case "fr":
+        return `L’organisation ${org} exige l’authentification unique (SSO) pour cette connexion GitHub. Autorisez-la sur GitHub, puis réessayez.`;
+      case "ja":
+        return `${org} 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。GitHub で承認してから、もう一度お試しください。`;
+      case "ko":
+        return `${org} 조직에서는 이 GitHub 로그인에 싱글 사인온(SSO)이 필요해요. GitHub에서 승인한 다음 다시 시도하세요.`;
+      case "pt-BR":
+        return `A organização ${org} exige logon único (SSO) para este login do GitHub. Autorize-o no GitHub e tente de novo.`;
+      case "ru":
+        return `Организация ${org} требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на GitHub и попробуйте снова.`;
+      case "vi":
+        return `Tổ chức ${org} yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền trên GitHub rồi thử lại.`;
+      case "zh-Hans":
+        return `${org} 组织要求此 GitHub 登录使用单点登录（SSO）。请在 GitHub 上授权，然后重试。`;
+      case "zh-Hant":
+        return `${org} 組織要求這個 GitHub 登入使用單一登入（SSO）。請在 GitHub 上授權，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ${org} öŕĝáñîžáţîöñ ŕéǫûîŕéš šîñĝļé šîĝñ-öñ ƒöŕ ţĥîš ĜîţĤûƀ šîĝñ-îñ. Åûţĥöŕîžé îţ öñ ĜîţĤûƀ, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${org}‮ organization requires single sign-on for this GitHub sign-in. Authorize it on GitHub, then try again.‬`;
+    }
+    return `The ${org} organization requires single sign-on for this GitHub sign-in. Authorize it on GitHub, then try again.`;
+  }
+  function settingsForgeOrgSsoAt(input2) {
+    const org = input2.org;
+    const url = input2.url;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشترط المؤسسة ${org} تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على ${url}، ثم حاول مجددًا.`;
+      case "de":
+        return `Die Organisation ${org} verlangt für diese GitHub-Anmeldung Single Sign-On (SSO). Autorisier sie unter ${url} und versuch es dann erneut.`;
+      case "es":
+        return `La organización ${org} exige el inicio de sesión único (SSO) para este inicio de sesión de GitHub. Autorízalo en ${url} y vuelve a intentarlo.`;
+      case "fr":
+        return `L’organisation ${org} exige l’authentification unique (SSO) pour cette connexion GitHub. Autorisez-la sur ${url}, puis réessayez.`;
+      case "ja":
+        return `${org} 組織では、この GitHub サインインにシングルサインオン（SSO）が必要です。${url} で承認してから、もう一度お試しください。`;
+      case "ko":
+        return `${org} 조직에서는 이 GitHub 로그인에 싱글 사인온(SSO)이 필요해요. ${url}에서 승인한 다음 다시 시도하세요.`;
+      case "pt-BR":
+        return `A organização ${org} exige logon único (SSO) para este login do GitHub. Autorize-o em ${url} e tente de novo.`;
+      case "ru":
+        return `Организация ${org} требует единый вход (SSO) для этого входа в GitHub. Авторизуйте его на странице ${url} и попробуйте снова.`;
+      case "vi":
+        return `Tổ chức ${org} yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền tại ${url} rồi thử lại.`;
+      case "zh-Hans":
+        return `${org} 组织要求此 GitHub 登录使用单点登录（SSO）。请在 ${url} 授权，然后重试。`;
+      case "zh-Hant":
+        return `${org} 組織要求這個 GitHub 登入使用單一登入（SSO）。請在 ${url} 授權，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ${org} öŕĝáñîžáţîöñ ŕéǫûîŕéš šîñĝļé šîĝñ-öñ ƒöŕ ţĥîš ĜîţĤûƀ šîĝñ-îñ. Åûţĥöŕîžé îţ áţ ${url}, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The ‬${org}‮ organization requires single sign-on for this GitHub sign-in. Authorize it at ‬${url}‮, then try again.‬`;
+    }
+    return `The ${org} organization requires single sign-on for this GitHub sign-in. Authorize it at ${url}, then try again.`;
+  }
+  function settingsForgeOrgSsoAuthorize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التخويل على GitHub`;
+      case "de":
+        return `Auf GitHub autorisieren`;
+      case "es":
+        return `Autorizar en GitHub`;
+      case "fr":
+        return `Autoriser sur GitHub`;
+      case "ja":
+        return `GitHub で承認`;
+      case "ko":
+        return `GitHub에서 승인`;
+      case "pt-BR":
+        return `Autorizar no GitHub`;
+      case "ru":
+        return `Авторизовать на GitHub`;
+      case "vi":
+        return `Cấp quyền trên GitHub`;
+      case "zh-Hans":
+        return `在 GitHub 上授权`;
+      case "zh-Hant":
+        return `在 GitHub 上授權`;
+      case "en-XA":
+        return `[Åûţĥöŕîžé öñ ĜîţĤûƀ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Authorize on GitHub‬`;
+    }
+    return `Authorize on GitHub`;
   }
   function settingsForgeRowActions(input2) {
     const host = input2.host;
@@ -221635,6 +221958,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeBrowserStepScopes,
     settingsForgeCancel,
     settingsForgeChecking,
+    settingsForgeCliMissingScopes,
+    settingsForgeCliNotInstalled,
+    settingsForgeCliNotInstalledOn,
+    settingsForgeCliSignInAgain,
+    settingsForgeCliSignInFirst,
     settingsForgeCodeExpired,
     settingsForgeCommitChange,
     settingsForgeCommitChangeLabel,
@@ -221652,6 +221980,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsForgeMakeKey,
     settingsForgeNewCode,
     settingsForgeNotSignedIn,
+    settingsForgeOrgRestricted,
+    settingsForgeOrgRestrictedUseCli,
+    settingsForgeOrgSso,
+    settingsForgeOrgSsoAt,
+    settingsForgeOrgSsoAuthorize,
     settingsForgeRowActions,
     settingsForgeServerOn,
     settingsForgeSignIn,
@@ -227895,6 +228228,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeBrowserStepScopes": ["api", "confidential", "write"],
     "settingsForgeCancel": [],
     "settingsForgeChecking": [],
+    "settingsForgeCliMissingScopes": ["command", "scopes"],
+    "settingsForgeCliNotInstalled": ["url"],
+    "settingsForgeCliNotInstalledOn": ["url", "where"],
+    "settingsForgeCliSignInAgain": ["command"],
+    "settingsForgeCliSignInFirst": ["command", "host"],
     "settingsForgeCodeExpired": [],
     "settingsForgeCommitChange": [],
     "settingsForgeCommitChangeLabel": ["host", "where"],
@@ -227912,6 +228250,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsForgeMakeKey": ["host"],
     "settingsForgeNewCode": [],
     "settingsForgeNotSignedIn": ["host"],
+    "settingsForgeOrgRestricted": ["org"],
+    "settingsForgeOrgRestrictedUseCli": ["org"],
+    "settingsForgeOrgSso": ["org"],
+    "settingsForgeOrgSsoAt": ["org", "url"],
+    "settingsForgeOrgSsoAuthorize": [],
     "settingsForgeRowActions": ["host", "where"],
     "settingsForgeServerOn": ["name", "where"],
     "settingsForgeSignIn": [],
@@ -243018,6 +243361,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     definition: customHomeConnectionSchema
   });
   const forgeSignInStateSchema = _enum(["ok", "needs_reauth", "unavailable", "unknown"]);
+  const forgeMissingScopesSchema = array(string().min(1).max(64)).max(8);
+  const FORGE_ORG_BLOCKS_MAX = 4;
+  const forgeOrgBlockSchema = object({
+    org: string().min(1).max(39),
+    sso: string().url().max(2048).optional()
+  }).strict();
   const forgeServerViewSchema = object({
     kind: string().min(1).max(32),
     name: string().min(1).max(64),
@@ -243051,7 +243400,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     applicationId: string().max(256).optional(),
     server: forgeServerViewSchema.optional(),
     /** The sign-in is GitHub CLI's, asked each time it is needed; absent for the app's own. */
-    way: _enum(["cli"]).optional()
+    way: _enum(["cli"]).optional(),
+    /** The scopes the app asks for that GitHub CLI's sign-in lacks; absent when it lacks none or reports none. */
+    missingScopes: forgeMissingScopesSchema.optional(),
+    /** Organizations GitHub said keep this sign-in out, each with its single sign-on page when that is the reason. */
+    orgBlocks: array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional()
   }).strict();
   const forgeHostViewSchema = object({
     host: string().min(1).max(253),
@@ -243189,6 +243542,10 @@ ${FRAME_KEYBOARD_SCRIPT}
         since: number().int().nonnegative(),
         /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */
         way: literal("cli").optional(),
+        /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-sign-in-warnings`). */
+        missingScopes: forgeMissingScopesSchema.optional(),
+        /** Organizations GitHub said keep its sign-in out (`github-sign-in-warnings`). */
+        orgBlocks: array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional(),
         /** A host on the person's own server, or GitLab: its kind (`computer-forge-servers`). */
         server: forgeServerViewSchema.optional(),
         /** The public Application ID a GitLab browser sign-in used there; never a secret. */

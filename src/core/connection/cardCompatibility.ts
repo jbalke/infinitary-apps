@@ -26,6 +26,8 @@ import { type JournalEntry, pushFrameIn } from "./journal";
 import { type ActionReads, frameWithoutUnreadActions } from "./taskAllow";
 
 export const FORGE_COMMIT_IDENTITY = contractChange("forge-commit-identity");
+/** A GitHub sign-in row's missing scopes and organization blocks (`github-sign-in-warnings.md`). */
+export const GITHUB_SIGN_IN_WARNINGS = contractChange("github-sign-in-warnings");
 /** The ambient music's switch and volume in the look (`ambient-music.md`). */
 export const AMBIENT_MUSIC = contractChange("ambient-music");
 export const AMBIENT_PAUSE = contractChange("ambient-pause");
@@ -348,18 +350,19 @@ export function threadLinesFor(
  */
 export function lookFor(channel: string, value: unknown, unread: readonly string[]): unknown {
   if (unread.length === 0 || !value || typeof value !== "object") return value;
+  const rowUnread = [
+    ...(unread.includes("commitIdentity") ? ["commitIdentity", "identityRevision"] : []),
+    ...(unread.includes("missingScopes") ? ["missingScopes", "orgBlocks"] : []),
+  ];
   if (
-    unread.includes("commitIdentity") &&
+    rowUnread.length > 0 &&
     ["inf:forges", "inf:forges:list", "inf:forges:cancel", "inf:forges:sign-out"].includes(
       channel,
     ) &&
     "signIns" in value &&
     Array.isArray(value.signIns)
   )
-    return {
-      ...value,
-      signIns: value.signIns.map((row) => without(row, ["commitIdentity", "identityRevision"])),
-    };
+    return { ...value, signIns: value.signIns.map((row) => without(row, rowUnread)) };
   if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
   if (devicesRead(channel, unread)) {

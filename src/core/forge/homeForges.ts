@@ -147,6 +147,7 @@ export function startHomeForges(options: {
       token: () => forgeSignIns.token(forgeHost),
       apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),
       onSignInRejected: () => forgeSignIns.rejected(forgeHost),
+      onOrgBlocked: (block) => forgeSignIns.orgBlocked(forgeHost, block),
     });
   };
   const gitlabForge = (location: ForgeLocation) => {

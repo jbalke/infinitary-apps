@@ -210,6 +210,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |
 | sign-in / sign in | 로그인 / 로그인하다 | Korean software uses 로그인 for both the noun and the verb |
+| single sign-on (an organization's, on GitHub) | 싱글 사인온(SSO) | What a GitHub organization can require before a sign-in reaches it; "SSO" kept as GitHub writes it. |
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |
 | start | 시작 | |
 | starter | 시작 문구 | |

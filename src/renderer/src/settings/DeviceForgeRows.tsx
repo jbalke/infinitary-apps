@@ -1,7 +1,12 @@
 import { awayWord } from "@shared/devices";
 import { kindByName } from "@shared/forge";
 import { keyFormStartHost } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, type ForgeServerView, forgeCliProblemText } from "@shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  type ForgeServerView,
+  forgeCliProblemText,
+  forgeCliReauthText,
+} from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import type { ComputerForges, DeviceSignInFlow, DeviceSignIns } from "@shared/signIns";
 import {
@@ -24,6 +29,7 @@ import { SignInNeedsUpdate } from "./DeviceSignIns";
 import { deviceSignInWaitLine } from "./DeviceSignInWait";
 import { DEVICE_FORGE_WORDS } from "./deviceForgeWords";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
+import { ForgeRowWarnings } from "./ForgeRowWarnings";
 import { forgeChipRank, forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { landOnForge } from "./forgeLanding";
 import { GitHubCliLine } from "./GitHubCliLine";
@@ -62,7 +68,9 @@ export type DeviceForgeRow = {
   /** That update is a restart (`DeviceSignIns.restarting`): it reads restarting. */
   restarting?: true;
   signIn: ComputerForges["signIns"][number] | null;
-  /** That computer has GitHub CLI, so its GitHub sign-in may use GitHub CLI's (docs/forge.md, "A computer's own sign-in"). */
+  /** A GitHub host, whose sign-in offers GitHub CLI's (docs/forge.md, "A computer's own sign-in"). */
+  github: boolean;
+  /** That computer has GitHub CLI, so the offer is on rather than off. */
   githubCli: boolean;
   /** A host signed in to by its address, with its kind; absent for a host that signs in with a code. */
   server?: ForgeServerView;
@@ -82,8 +90,8 @@ export function deviceForgeRows(devices: DeviceSignIns[]): DeviceForgeRow[] {
       ...(device.updating ? { updating: true as const } : {}),
       ...(device.restarting ? { restarting: true as const } : {}),
       signIn: forges.signIns.find((entry) => entry.host === host.host) ?? null,
-      githubCli:
-        forges.githubCli === true && (host.server?.kind ?? kindByName(host.host)) === "github",
+      github: (host.server?.kind ?? kindByName(host.host)) === "github",
+      githubCli: forges.githubCli === true,
       ...(host.server ? { server: host.server } : {}),
     }));
   });
@@ -371,13 +379,14 @@ export function DeviceForgeRows() {
                       onNewCode={() => signIn(row)}
                       onClose={() => stop(flow)}
                     >
-                      {row.githubCli && row.inReach && !row.server && (
+                      {row.github && row.inReach && !row.server && (
                         // The code's alternative, as this computer's own GitHub sign-in
                         // offers it: that computer asks its own GitHub CLI, and its row
                         // turns signed in once it kept the sign-in.
                         <div data-device-forge-cli={row.deviceId}>
                           <GitHubCliLine
                             address={row.host}
+                            installed={row.githubCli}
                             where={row.place.where}
                             ask={() =>
                               window.infinitary.forges.signInWithCli(row.host, row.deviceId)
@@ -445,7 +454,7 @@ function DeviceForgeRowLine({
           {row.signIn &&
             (view.reauth ? (
               <span className="fm-forges-state" data-tone="danger">
-                {cli ? FORGE_CLI_WORDS.reauth : m.settingsForgeSignInAgainSay()}
+                {cli ? forgeCliReauthText(row.host) : m.settingsForgeSignInAgainSay()}
               </span>
             ) : (
               <Badge tone="ok">{m.settingsForgeSignedIn()}</Badge>
@@ -453,6 +462,7 @@ function DeviceForgeRowLine({
           <span className="fm-forges-sub" ref={notSignedIn ? lineFit.ref : undefined}>
             {view.line}
           </span>
+          {row.signIn && <ForgeRowWarnings signIn={row.signIn} />}
         </span>
         <span className="fm-forges-action">
           {cli && view.reauth && (

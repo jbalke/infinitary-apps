@@ -81,6 +81,20 @@
   color: var(--warn);
 }
 
+.fm-forges-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fm-forges-warnings .fm-forges-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
 .fm-forges-action,
 .fm-forges-menu {
   display: inline-flex;

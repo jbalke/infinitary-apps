@@ -5123,6 +5123,11 @@
 "settingsForgeBrowserStepScopes" = "أوقف %2$@ وحدّد %1$@ و%3$@. يتيح ذلك لـInfinitary قراءة مشاريعك ودفع التغييرات ودمجها.";
 "settingsForgeCancel" = "إلغاء";
 "settingsForgeChecking" = "جارٍ التحقق...";
+"settingsForgeCliMissingScopes" = "ينقص تسجيلَ دخول GitHub CLI %2$@. شغّل %1$@، ثم اختر «التحقق الآن».";
+"settingsForgeCliNotInstalled" = "GitHub CLI غير مثبّت. ثبّته من %1$@";
+"settingsForgeCliNotInstalledOn" = "GitHub CLI غير مثبّت %2$@. ثبّته من %1$@";
+"settingsForgeCliSignInAgain" = "سجّل الدخول إلى GitHub CLI مجددًا باستخدام %1$@، ثم اختر التحقق الآن.";
+"settingsForgeCliSignInFirst" = "لم يسجّل GitHub CLI الدخول إلى %2$@. شغّل %1$@، ثم حاول مجددًا.";
 "settingsForgeCodeExpired" = "انتهت صلاحية الرمز.";
 "settingsForgeCommitChange" = "تغيير";
 "settingsForgeCommitChangeLabel" = "تغيير من يودِع عبر %1$@ %2$@";
@@ -5140,6 +5145,11 @@
 "settingsForgeMakeKey" = "إنشاء مفتاح على %1$@";
 "settingsForgeNewCode" = "الحصول على رمز جديد";
 "settingsForgeNotSignedIn" = "غير مسجّل الدخول إلى %1$@";
+"settingsForgeOrgRestricted" = "لا تسمح المؤسسة %1$@ بتسجيل دخول GitHub هذا.";
+"settingsForgeOrgRestrictedUseCli" = "لا تسمح المؤسسة %1$@ بتسجيل دخول GitHub الخاص بـ Infinitary. سجّل الخروج، ثم سجّل الدخول عبر «Use GitHub CLI».";
+"settingsForgeOrgSso" = "تشترط المؤسسة %1$@ تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على GitHub، ثم حاول مجددًا.";
+"settingsForgeOrgSsoAt" = "تشترط المؤسسة %1$@ تسجيل الدخول الموحّد (SSO) لتسجيل دخول GitHub هذا. خوّله على %2$@، ثم حاول مجددًا.";
+"settingsForgeOrgSsoAuthorize" = "التخويل على GitHub";
 "settingsForgeRowActions" = "إجراءات %1$@ %2$@";
 "settingsForgeServerOn" = "%1$@ %2$@";
 "settingsForgeSignIn" = "تسجيل الدخول";

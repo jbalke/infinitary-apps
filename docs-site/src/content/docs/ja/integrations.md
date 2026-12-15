@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ description: GitHub、GitLab、Bitbucket、Google、MCP サーバーを接続し
 Infinitary がこのサインインを使ってプロジェクトをクローンし、変更を提案する仕組みについては、[プロジェクト](/ja/projects/#your-github-gitlab-or-bitbucket-sign-in)を参照してください。
 
 - **GitHub**：ブラウザで開いた GitHub のページにコードを入力します。
-  このコンピューターに GitHub CLI があり、組織が Infinitary のようなアプリをブロックしている場合は、**GitHub CLI を使う** で GitHub CLI がすでに持っているサインインを使います。
+  組織が Infinitary のようなアプリをブロックしている場合は、**GitHub CLI を使う** で GitHub CLI がすでに持っているサインインを使います。
+  [cli.github.com](https://cli.github.com) から GitHub CLI をインストールするまではオフのままです。Infinitary は設定を開くたびに GitHub CLI を探し直します。
+  GitHub CLI がサインインしていない場合は、`gh auth login --hostname github.com` を実行してから、もう一度お試しください。
+  そのサインインに Infinitary が使う権限が足りない場合は、GitHub の行にその権限と、それを追加する `gh auth refresh` コマンドが表示されます。そのあと **今すぐ確認** を押します。
+  組織があなたの GitHub サインインを締め出している場合は、行にその組織が表示されます。シングルサインオン（SSO）の場合は、**GitHub で承認** で GitHub のページを開いて許可します。
 - **GitLab**：gitlab.com またはあなた自身の GitLab サーバーで、ブラウザでサインインするか、キーを貼り付けます。
 - **GitHub Enterprise**：あなた自身のサーバーでキーを作成し、ここに貼り付けます。
 - **Bitbucket**：bitbucket.org 用に、Atlassian アカウントで API トークンを作成し、ここに貼り付けます。

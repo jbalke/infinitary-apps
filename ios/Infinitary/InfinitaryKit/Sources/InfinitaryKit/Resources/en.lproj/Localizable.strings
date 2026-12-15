@@ -5123,6 +5123,11 @@
 "settingsForgeBrowserStepScopes" = "Turn off %2$@ and select %1$@ and %3$@. These allow Infinitary to read your projects, push and merge changes.";
 "settingsForgeCancel" = "Cancel";
 "settingsForgeChecking" = "Checking...";
+"settingsForgeCliMissingScopes" = "GitHub CLI's sign-in lacks %2$@. Run %1$@, then choose Check now.";
+"settingsForgeCliNotInstalled" = "GitHub CLI is not installed. Install it from %1$@";
+"settingsForgeCliNotInstalledOn" = "GitHub CLI is not installed %2$@. Install it from %1$@";
+"settingsForgeCliSignInAgain" = "Sign in to GitHub CLI again with %1$@, then Check now.";
+"settingsForgeCliSignInFirst" = "GitHub CLI is not signed in to %2$@. Run %1$@, then try again.";
 "settingsForgeCodeExpired" = "The code expired.";
 "settingsForgeCommitChange" = "Change";
 "settingsForgeCommitChangeLabel" = "Change who commits through %1$@ %2$@";
@@ -5140,6 +5145,11 @@
 "settingsForgeMakeKey" = "Make a key on %1$@";
 "settingsForgeNewCode" = "Get a new code";
 "settingsForgeNotSignedIn" = "not signed in to %1$@";
+"settingsForgeOrgRestricted" = "The %1$@ organization does not allow this GitHub sign-in.";
+"settingsForgeOrgRestrictedUseCli" = "The %1$@ organization does not allow Infinitary's own GitHub sign-in. Sign out, then sign in with Use GitHub CLI.";
+"settingsForgeOrgSso" = "The %1$@ organization requires single sign-on for this GitHub sign-in. Authorize it on GitHub, then try again.";
+"settingsForgeOrgSsoAt" = "The %1$@ organization requires single sign-on for this GitHub sign-in. Authorize it at %2$@, then try again.";
+"settingsForgeOrgSsoAuthorize" = "Authorize on GitHub";
 "settingsForgeRowActions" = "%1$@ %2$@ actions";
 "settingsForgeServerOn" = "%1$@ %2$@";
 "settingsForgeSignIn" = "Sign in";

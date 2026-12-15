@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ description: ربط GitHub وGitLab وBitbucket وGoogle وخوادم MCP كي �
 راجع [المشاريع](/ar/projects/#your-github-gitlab-or-bitbucket-sign-in) لتعرف كيف يستخدمه Infinitary لاستنساخ مشروع وعرض تغييراته.
 
 - **GitHub**: تُدخل رمزًا في صفحة GitHub في متصفحك.
-  إذا كان GitHub CLI على هذا الحاسوب وكانت مؤسستك تحظر تطبيقات مثل Infinitary، فإن **استخدام GitHub CLI** يستخدم تسجيل الدخول الذي يحمله GitHub CLI بالفعل.
+  إذا كانت مؤسستك تحظر تطبيقات مثل Infinitary، فإن **استخدام GitHub CLI** يستخدم تسجيل الدخول الذي يحمله GitHub CLI بالفعل.
+  يبقى معطّلًا حتى تثبّت GitHub CLI من [cli.github.com](https://cli.github.com)؛ ويبحث Infinitary عنه من جديد في كل مرة تفتح فيها الإعدادات.
+  إذا لم يكن GitHub CLI مسجّل الدخول، فشغّل `gh auth login --hostname github.com`، ثم حاول مرة أخرى.
+  إذا كان تسجيل دخوله يفتقر إلى إذن يستخدمه Infinitary، فإن صف GitHub يذكره مع الأمر `gh auth refresh` الذي يضيفه، ثم اضغط **التحقق الآن**.
+  عندما تمنع مؤسسةٌ تسجيل دخولك إلى GitHub، يذكر الصف المؤسسة: وفي حالة تسجيل الدخول الموحّد (SSO)، يفتح **التخويل على GitHub** صفحة GitHub للسماح به.
 - **GitLab**: تسجّل الدخول في متصفحك أو تلصق مفتاحًا، على gitlab.com أو على خادم GitLab الخاص بك.
 - **GitHub Enterprise**: تُنشئ مفتاحًا على خادمك الخاص وتلصقه هنا.
 - **Bitbucket**: تُنشئ رمز API في حسابك على Atlassian وتلصقه هنا، لـ bitbucket.org.

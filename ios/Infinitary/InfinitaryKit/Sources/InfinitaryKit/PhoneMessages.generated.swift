@@ -5333,6 +5333,11 @@ public enum PhoneMessages {
     public static func `settingsForgeBrowserStepScopes`(`api`: String, `confidential`: String, `write`: String) -> String { PhoneWords.format("settingsForgeBrowserStepScopes", [`api`, `confidential`, `write`]) }
     public static func `settingsForgeCancel`() -> String { PhoneWords.format("settingsForgeCancel", []) }
     public static func `settingsForgeChecking`() -> String { PhoneWords.format("settingsForgeChecking", []) }
+    public static func `settingsForgeCliMissingScopes`(`command`: String, `scopes`: String) -> String { PhoneWords.format("settingsForgeCliMissingScopes", [`command`, `scopes`]) }
+    public static func `settingsForgeCliNotInstalled`(`url`: String) -> String { PhoneWords.format("settingsForgeCliNotInstalled", [`url`]) }
+    public static func `settingsForgeCliNotInstalledOn`(`url`: String, `where`: String) -> String { PhoneWords.format("settingsForgeCliNotInstalledOn", [`url`, `where`]) }
+    public static func `settingsForgeCliSignInAgain`(`command`: String) -> String { PhoneWords.format("settingsForgeCliSignInAgain", [`command`]) }
+    public static func `settingsForgeCliSignInFirst`(`command`: String, `host`: String) -> String { PhoneWords.format("settingsForgeCliSignInFirst", [`command`, `host`]) }
     public static func `settingsForgeCodeExpired`() -> String { PhoneWords.format("settingsForgeCodeExpired", []) }
     public static func `settingsForgeCommitChange`() -> String { PhoneWords.format("settingsForgeCommitChange", []) }
     public static func `settingsForgeCommitChangeLabel`(`host`: String, `where`: String) -> String { PhoneWords.format("settingsForgeCommitChangeLabel", [`host`, `where`]) }
@@ -5350,6 +5355,11 @@ public enum PhoneMessages {
     public static func `settingsForgeMakeKey`(`host`: String) -> String { PhoneWords.format("settingsForgeMakeKey", [`host`]) }
     public static func `settingsForgeNewCode`() -> String { PhoneWords.format("settingsForgeNewCode", []) }
     public static func `settingsForgeNotSignedIn`(`host`: String) -> String { PhoneWords.format("settingsForgeNotSignedIn", [`host`]) }
+    public static func `settingsForgeOrgRestricted`(`org`: String) -> String { PhoneWords.format("settingsForgeOrgRestricted", [`org`]) }
+    public static func `settingsForgeOrgRestrictedUseCli`(`org`: String) -> String { PhoneWords.format("settingsForgeOrgRestrictedUseCli", [`org`]) }
+    public static func `settingsForgeOrgSso`(`org`: String) -> String { PhoneWords.format("settingsForgeOrgSso", [`org`]) }
+    public static func `settingsForgeOrgSsoAt`(`org`: String, `url`: String) -> String { PhoneWords.format("settingsForgeOrgSsoAt", [`org`, `url`]) }
+    public static func `settingsForgeOrgSsoAuthorize`() -> String { PhoneWords.format("settingsForgeOrgSsoAuthorize", []) }
     public static func `settingsForgeRowActions`(`host`: String, `where`: String) -> String { PhoneWords.format("settingsForgeRowActions", [`host`, `where`]) }
     public static func `settingsForgeServerOn`(`name`: String, `where`: String) -> String { PhoneWords.format("settingsForgeServerOn", [`name`, `where`]) }
     public static func `settingsForgeSignIn`() -> String { PhoneWords.format("settingsForgeSignIn", []) }
@@ -12913,6 +12923,11 @@ extension PhoneWords {
         "settingsForgeBrowserStepScopes": ["api", "confidential", "write"],
         "settingsForgeCancel": [],
         "settingsForgeChecking": [],
+        "settingsForgeCliMissingScopes": ["command", "scopes"],
+        "settingsForgeCliNotInstalled": ["url"],
+        "settingsForgeCliNotInstalledOn": ["url", "where"],
+        "settingsForgeCliSignInAgain": ["command"],
+        "settingsForgeCliSignInFirst": ["command", "host"],
         "settingsForgeCodeExpired": [],
         "settingsForgeCommitChange": [],
         "settingsForgeCommitChangeLabel": ["host", "where"],
@@ -12930,6 +12945,11 @@ extension PhoneWords {
         "settingsForgeMakeKey": ["host"],
         "settingsForgeNewCode": [],
         "settingsForgeNotSignedIn": ["host"],
+        "settingsForgeOrgRestricted": ["org"],
+        "settingsForgeOrgRestrictedUseCli": ["org"],
+        "settingsForgeOrgSso": ["org"],
+        "settingsForgeOrgSsoAt": ["org", "url"],
+        "settingsForgeOrgSsoAuthorize": [],
         "settingsForgeRowActions": ["host", "where"],
         "settingsForgeServerOn": ["name", "where"],
         "settingsForgeSignIn": [],

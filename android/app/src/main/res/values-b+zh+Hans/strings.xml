@@ -5741,6 +5741,11 @@
     <string name="settingsForgeBrowserStepScopes">关闭 %2$s，并选择 %1$s 和 %3$s。这样 Infinitary 就能读取你的项目，推送和合并改动。</string>
     <string name="settingsForgeCancel">取消</string>
     <string name="settingsForgeChecking">正在检查...</string>
+    <string name="settingsForgeCliMissingScopes">GitHub CLI 的登录缺少 %2$s。请运行 %1$s，然后选择“立即检查”。</string>
+    <string name="settingsForgeCliNotInstalled">未安装 GitHub CLI。请从 %1$s 安装</string>
+    <string name="settingsForgeCliNotInstalledOn">%2$s未安装 GitHub CLI。请从 %1$s 安装</string>
+    <string name="settingsForgeCliSignInAgain">请运行 %1$s 重新登录 GitHub CLI，然后选择“立即检查”。</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI 未登录 %2$s。请运行 %1$s，然后重试。</string>
     <string name="settingsForgeCodeExpired">代码已过期。</string>
     <string name="settingsForgeCommitChange">更改</string>
     <string name="settingsForgeCommitChangeLabel">更改通过 %1$s（%2$s）提交的身份</string>
@@ -5758,6 +5763,11 @@
     <string name="settingsForgeMakeKey">在 %1$s 上生成密钥</string>
     <string name="settingsForgeNewCode">获取新代码</string>
     <string name="settingsForgeNotSignedIn">未登录 %1$s</string>
+    <string name="settingsForgeOrgRestricted">%1$s 组织不允许此 GitHub 登录。</string>
+    <string name="settingsForgeOrgRestrictedUseCli">%1$s 组织不允许 Infinitary 自己的 GitHub 登录。请退出登录，然后通过“Use GitHub CLI”登录。</string>
+    <string name="settingsForgeOrgSso">%1$s 组织要求此 GitHub 登录使用单点登录（SSO）。请在 GitHub 上授权，然后重试。</string>
+    <string name="settingsForgeOrgSsoAt">%1$s 组织要求此 GitHub 登录使用单点登录（SSO）。请在 %2$s 授权，然后重试。</string>
+    <string name="settingsForgeOrgSsoAuthorize">在 GitHub 上授权</string>
     <string name="settingsForgeRowActions">%1$s 操作（%2$s）</string>
     <string name="settingsForgeServerOn">%1$s（%2$s）</string>
     <string name="settingsForgeSignIn">登录</string>

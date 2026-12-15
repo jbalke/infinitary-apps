@@ -5946,6 +5946,11 @@
     <string name="settingsForgeBrowserStepScopes">Schalte %2$s aus und wähl %1$s und %3$s. Damit kann Infinitary deine Projekte lesen und Änderungen pushen und zusammenführen.</string>
     <string name="settingsForgeCancel">Abbrechen</string>
     <string name="settingsForgeChecking">Wird geprüft ...</string>
+    <string name="settingsForgeCliMissingScopes">Der Anmeldung von GitHub CLI fehlt %2$s. Führ %1$s aus und wähl dann „Jetzt prüfen“.</string>
+    <string name="settingsForgeCliNotInstalled">GitHub CLI ist nicht installiert. Installier es über %1$s</string>
+    <string name="settingsForgeCliNotInstalledOn">GitHub CLI ist %2$s nicht installiert. Installier es über %1$s</string>
+    <string name="settingsForgeCliSignInAgain">Melde GitHub CLI mit %1$s erneut an und wähl dann Jetzt prüfen.</string>
+    <string name="settingsForgeCliSignInFirst">GitHub CLI ist nicht bei %2$s angemeldet. Führ %1$s aus und versuch es dann erneut.</string>
     <string name="settingsForgeCodeExpired">Der Code ist abgelaufen.</string>
     <string name="settingsForgeCommitChange">Ändern</string>
     <string name="settingsForgeCommitChangeLabel">Ändern, wer über %1$s %2$s committet</string>
@@ -5963,6 +5968,11 @@
     <string name="settingsForgeMakeKey">Einen Schlüssel auf %1$s erstellen</string>
     <string name="settingsForgeNewCode">Neuen Code holen</string>
     <string name="settingsForgeNotSignedIn">nicht bei %1$s angemeldet</string>
+    <string name="settingsForgeOrgRestricted">Die Organisation %1$s erlaubt diese GitHub-Anmeldung nicht.</string>
+    <string name="settingsForgeOrgRestrictedUseCli">Die Organisation %1$s erlaubt die eigene GitHub-Anmeldung von Infinitary nicht. Melde dich ab und dann mit „Use GitHub CLI“ wieder an.</string>
+    <string name="settingsForgeOrgSso">Die Organisation %1$s verlangt für diese GitHub-Anmeldung Single Sign-On (SSO). Autorisier sie auf GitHub und versuch es dann erneut.</string>
+    <string name="settingsForgeOrgSsoAt">Die Organisation %1$s verlangt für diese GitHub-Anmeldung Single Sign-On (SSO). Autorisier sie unter %2$s und versuch es dann erneut.</string>
+    <string name="settingsForgeOrgSsoAuthorize">Auf GitHub autorisieren</string>
     <string name="settingsForgeRowActions">Aktionen für %1$s %2$s</string>
     <string name="settingsForgeServerOn">%1$s %2$s</string>
     <string name="settingsForgeSignIn">Anmelden</string>

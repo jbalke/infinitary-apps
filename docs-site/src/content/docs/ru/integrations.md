@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ description: Подключите GitHub, GitLab, Bitbucket, Google и серв�
 Как Infinitary использует его, чтобы клонировать проект и предлагать его изменения, рассказано в разделе [Проекты](/ru/projects/#your-github-gitlab-or-bitbucket-sign-in).
 
 - **GitHub**: вы вводите код на странице GitHub в браузере.
-  Если на этом компьютере есть GitHub CLI, а ваша организация блокирует приложения вроде Infinitary, кнопка **Использовать GitHub CLI** берёт вход, который уже есть у GitHub CLI.
+  Если ваша организация блокирует приложения вроде Infinitary, кнопка **Использовать GitHub CLI** берёт вход, который уже есть у GitHub CLI.
+  Она недоступна, пока GitHub CLI не установлен с [cli.github.com](https://cli.github.com); Infinitary снова ищет его каждый раз, когда вы открываете Настройки.
+  Если в GitHub CLI не выполнен вход, запустите `gh auth login --hostname github.com` и попробуйте снова.
+  Если его входу не хватает разрешения, которое использует Infinitary, строка GitHub называет это разрешение вместе с командой `gh auth refresh`, которая его добавляет; затем нажмите **Проверить сейчас**.
+  Если организация не пускает ваш вход в GitHub, строка называет эту организацию: для единого входа (SSO) кнопка **Авторизовать на GitHub** открывает страницу GitHub, где его можно разрешить.
 - **GitLab**: вы входите в браузере или вставляете ключ — на gitlab.com или на своём сервере GitLab.
 - **GitHub Enterprise**: вы создаёте ключ на своём сервере и вставляете его сюда.
 - **Bitbucket**: для bitbucket.org вы создаёте токен API в своём аккаунте Atlassian и вставляете его сюда.

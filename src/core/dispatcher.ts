@@ -7,6 +7,7 @@ import { computerPresenceOf } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { isFeedbackRequest } from "@shared/feedback";
 import { forgeOf } from "@shared/forge";
+import { forgeOrgBlockText } from "@shared/forges";
 import {
   type CoreInvokeChannel,
   HOME_CAPABILITIES,
@@ -60,7 +61,7 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import type { CoreEventSink } from "./events";
-import { SignInRequiredError, signInRefusal } from "./forge";
+import { ForgeOrgBlocked, SignInRequiredError, signInRefusal } from "./forge";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -496,6 +497,28 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
                 context: `${where.name ?? "This project"} could not be cloned. Sign in, then try again.`,
               }),
             );
+          // git says only "not found"; GitHub's API says whether an organization keeps the sign-in out.
+          if (where.kind === "github" && where.host && where.owner && where.name) {
+            const host = where.host;
+            const block = await services
+              .accountForge(host)
+              .findProject?.(`${where.owner}/${where.name}`)
+              .then(
+                () => undefined,
+                // The sign-in service kept the block with only a single sign-on page it trusts.
+                (failure: unknown) =>
+                  failure instanceof ForgeOrgBlocked
+                    ? services.forges.orgBlockOf(host, failure.block.org)
+                    : undefined,
+              );
+            if (block)
+              throw new Error(
+                forgeOrgBlockText(block, {
+                  cli: services.forges.wayOf(where.host) === "cli",
+                  at: true,
+                }),
+              );
+          }
         }
         throw caught;
       }
@@ -1283,7 +1306,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:forges:projects": (host) => services.forgeProjects(host),
     "inf:forges:projects-listed": (host) => services.forgeProjectsListed(host),
 
-    "inf:forges:list": () => services.forges.view(),
+    "inf:forges:list": () => {
+      services.forges.lookForCli();
+      return services.forges.view();
+    },
 
     "inf:forges:changes": () => services.forgeChanges(),
 

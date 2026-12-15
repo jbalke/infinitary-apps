@@ -217,6 +217,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
 | Settings | الإعدادات | |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
+| single sign-on (an organization's, on GitHub) | تسجيل الدخول الموحّد (SSO) | What a GitHub organization can require before a sign-in reaches it; "SSO" kept as GitHub writes it. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | ميزانية الإنفاق | "الميزانية" alone on the button, the row and the task's facts; the crew "يوزّع عمله" (paces) on it. |
 | standing direction | توجيه دائم | Plural "توجيهات دائمة". |
 | standing reply (your words kept on a task, which pass its holds) | الرد القائم | |

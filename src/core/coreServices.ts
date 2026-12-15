@@ -45,7 +45,7 @@ import type { ResetFarewells } from "./devices/resetFarewells";
 import type { SshConnections } from "./devices/sshConnections";
 import type { CardFileReads } from "./files/cardFileReads";
 import type { FirstRunService } from "./firstRun";
-import type { ForgeSignIns } from "./forge";
+import type { Forge, ForgeSignIns } from "./forge";
 import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";
@@ -260,6 +260,8 @@ export type CoreServices = {
    * optional, one per host, read by the forge and the app's git helper.
    */
   forges: ForgeSignIns;
+  /** A host's own GitHub or GitLab with no project, read with that host's sign-in. */
+  accountForge: (host?: string) => Forge;
   /** Integrations (docs/integrations.md): the one writer over userData/integrations/. */
   integrations: IntegrationsService;
   /** The inbox integration's door, key and receipts (docs/integrations.md, "The inbox"). */

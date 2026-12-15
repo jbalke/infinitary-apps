@@ -78,4 +78,23 @@ describe("keptProgramLookup", () => {
     // The view that asked hears the new answer once, so it can show the program without another read.
     expect(changes).toBe(1);
   });
+
+  it("looks again at once when asked fresh, as Settings opening asks", async () => {
+    const bin = join(scratchDir("inf-kept-lookup-"), "bin");
+    mkdirSync(bin);
+    let changes = 0;
+    const lookup = keptProgramLookup("gh", {
+      now: () => 0,
+      changed: () => {
+        changes += 1;
+      },
+    });
+    const env = { PATH: bin };
+    expect(lookup(env)).toBeUndefined();
+    const gh = installGh(bin);
+    expect(lookup(env)).toBeUndefined();
+    expect(lookup(env, true)).toBeUndefined();
+    await vi.waitFor(() => expect(lookup(env)).toBe(gh), { timeout: 4_000 });
+    expect(changes).toBe(1);
+  });
 });

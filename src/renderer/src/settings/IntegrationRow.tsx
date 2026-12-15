@@ -1,5 +1,10 @@
 import { changeRequestHostAt } from "@shared/forgeKinds";
-import { FORGE_CLI_WORDS, FORGE_SECTION_WORDS } from "@shared/forges";
+import {
+  FORGE_CLI_WORDS,
+  FORGE_SECTION_WORDS,
+  type ForgeSignInView,
+  forgeCliReauthText,
+} from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -9,6 +14,7 @@ import {
 } from "@shared/integrations";
 import { useRef } from "react";
 import { Badge, Button, RowMenu, StatusDot, type StatusDotTone } from "../design";
+import { ForgeRowWarnings } from "./ForgeRowWarnings";
 import { forgeRowView } from "./ForgeSection";
 import { type GoogleClientState, googleNextWords } from "./GoogleClientSetup";
 
@@ -90,15 +96,11 @@ function integrationRowView(
   }
   if (integration.kind !== "mcp") {
     const row = forgeRowView({ name: integration.name, state: integration.health });
-    return {
-      ...row,
-      badge: m.settingsIntegrationsSignedIn(),
-      problem: row.reauth
-        ? way === "cli"
-          ? FORGE_CLI_WORDS.reauth
-          : FORGE_SECTION_WORDS.reauth
-        : null,
-    };
+    const reauth =
+      way === "cli"
+        ? forgeCliReauthText(integration.host ?? INTEGRATIONS_SIGN_IN_HOST)
+        : FORGE_SECTION_WORDS.reauth;
+    return { ...row, badge: m.settingsIntegrationsSignedIn(), problem: row.reauth ? reauth : null };
   }
   // A server whose sign-in ended signs in again from its row.
   if (integration.signIn && integration.health === "needs_reauth") {
@@ -127,7 +129,7 @@ export function IntegrationRow({
   client,
   onClient,
   clientChecking = false,
-  way,
+  signIn,
   open,
   busy,
   onToggle,
@@ -146,8 +148,11 @@ export function IntegrationRow({
   onClient?: () => void;
   /** The row's return check asks Google again after its Google Cloud step. */
   clientChecking?: boolean;
-  /** The sign-in is GitHub CLI's: signed in again there, so the row offers Check now. */
-  way?: "cli" | undefined;
+  /**
+   * A code host's sign-in: GitHub CLI's is signed in again there, so the row
+   * offers Check now, and its warnings show while it still works.
+   */
+  signIn?: ForgeSignInView | undefined;
   open: boolean;
   busy: boolean;
   onToggle: () => void;
@@ -157,6 +162,7 @@ export function IntegrationRow({
   onRemove: () => void;
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
 }) {
+  const way = signIn?.way;
   const row = integrationRowView(integration, way);
   const menu = useRef<HTMLSpanElement>(null);
   return (
@@ -236,6 +242,7 @@ export function IntegrationRow({
           <Badge tone="ok">{row.badge}</Badge>
         )}
         <span className="fm-forges-sub">{integrationRowSub(integration, way, place)}</span>
+        {signIn && <ForgeRowWarnings signIn={signIn} />}
       </span>
       <span className="fm-forges-action">
         {client && (

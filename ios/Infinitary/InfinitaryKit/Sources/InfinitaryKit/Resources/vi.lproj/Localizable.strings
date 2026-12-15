@@ -5123,6 +5123,11 @@
 "settingsForgeBrowserStepScopes" = "Tắt %2$@, sau đó chọn %1$@ và %3$@. Các quyền này cho phép Infinitary đọc dự án, đẩy lên và gộp thay đổi của bạn.";
 "settingsForgeCancel" = "Hủy";
 "settingsForgeChecking" = "Đang kiểm tra…";
+"settingsForgeCliMissingScopes" = "Đăng nhập của GitHub CLI thiếu %2$@. Hãy chạy %1$@ rồi chọn Kiểm tra ngay.";
+"settingsForgeCliNotInstalled" = "Chưa cài GitHub CLI. Hãy cài từ %1$@";
+"settingsForgeCliNotInstalledOn" = "Chưa cài GitHub CLI %2$@. Hãy cài từ %1$@";
+"settingsForgeCliSignInAgain" = "Hãy đăng nhập lại GitHub CLI bằng %1$@, rồi chọn Kiểm tra ngay.";
+"settingsForgeCliSignInFirst" = "GitHub CLI chưa đăng nhập vào %2$@. Hãy chạy %1$@ rồi thử lại.";
 "settingsForgeCodeExpired" = "Mã đã hết hạn.";
 "settingsForgeCommitChange" = "Đổi";
 "settingsForgeCommitChangeLabel" = "Đổi người commit qua %1$@ %2$@";
@@ -5140,6 +5145,11 @@
 "settingsForgeMakeKey" = "Tạo khóa trên %1$@";
 "settingsForgeNewCode" = "Lấy mã mới";
 "settingsForgeNotSignedIn" = "chưa đăng nhập vào %1$@";
+"settingsForgeOrgRestricted" = "Tổ chức %1$@ không cho phép đăng nhập GitHub này.";
+"settingsForgeOrgRestrictedUseCli" = "Tổ chức %1$@ không cho phép đăng nhập GitHub riêng của Infinitary. Hãy đăng xuất rồi đăng nhập bằng “Use GitHub CLI”.";
+"settingsForgeOrgSso" = "Tổ chức %1$@ yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền trên GitHub rồi thử lại.";
+"settingsForgeOrgSsoAt" = "Tổ chức %1$@ yêu cầu đăng nhập một lần (SSO) cho đăng nhập GitHub này. Hãy cấp quyền tại %2$@ rồi thử lại.";
+"settingsForgeOrgSsoAuthorize" = "Cấp quyền trên GitHub";
 "settingsForgeRowActions" = "Tác vụ cho %1$@ %2$@";
 "settingsForgeServerOn" = "%1$@ %2$@";
 "settingsForgeSignIn" = "Đăng nhập";

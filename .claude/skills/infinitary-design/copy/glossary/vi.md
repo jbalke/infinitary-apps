@@ -219,6 +219,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
+| single sign-on (an organization's, on GitHub) | đăng nhập một lần (SSO) | What a GitHub organization can require before a sign-in reaches it; "SSO" kept as GitHub writes it. |
 | Something else (a card question's last option) | Điều khác | |
 | standing direction | chỉ dẫn cố định | As the card's "Có, và đặt làm chỉ dẫn cố định". |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |
