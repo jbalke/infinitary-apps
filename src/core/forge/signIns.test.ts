@@ -1343,6 +1343,13 @@ describe("a sign-in through GitHub CLI", () => {
       { org: "acme", sso },
       { org: "globex" },
     ]);
+    const pushes = h.pushed.length;
+    signIns.orgBlocked("github.com", {
+      org: "acme",
+      sso: "https://github.com/orgs/acme/sso?authorization_request=B2",
+    });
+    expect(h.pushed.length).toBe(pushes);
+    expect(signIns.view().signIns[0]?.orgBlocks).toEqual([{ org: "acme", sso }, { org: "globex" }]);
     await signIns.checkNow("github.com");
     expect(signIns.view().signIns[0]?.orgBlocks).toBeUndefined();
     signIns.orgBlocked("github.com", { org: "acme" });

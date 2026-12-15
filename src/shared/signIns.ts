@@ -31,13 +31,11 @@ import {
   commitIdentitySchema,
   connectionIdentityViewSchema,
   FORGE_HOST_NAME,
-  FORGE_ORG_BLOCKS_MAX,
   forgeBrowserSignInSchema,
   forgeCliSignInResultSchema,
   forgeKeySignInResultSchema,
   forgeKeySignInSchema,
   forgeMissingScopesSchema,
-  forgeOrgBlockSchema,
   forgeServerViewSchema,
   forgeSignInStateSchema,
 } from "./forges";
@@ -109,8 +107,6 @@ export const computerForgesSchema = z.object({
       way: z.literal("cli").optional(),
       /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-sign-in-warnings`). */
       missingScopes: forgeMissingScopesSchema.optional(),
-      /** Organizations GitHub said keep its sign-in out (`github-sign-in-warnings`). */
-      orgBlocks: z.array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional(),
       /** A host on the person's own server, or GitLab: its kind (`computer-forge-servers`). */
       server: forgeServerViewSchema.optional(),
       /** The public Application ID a GitLab browser sign-in used there; never a secret. */

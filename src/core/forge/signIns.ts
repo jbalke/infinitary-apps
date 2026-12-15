@@ -890,10 +890,8 @@ export class ForgeSignIns {
     const sso = block.sso && isPageOn(block.sso, host) ? block.sso : undefined;
     const kept = this.orgBlocks.get(host);
     const earlier = kept?.generation === generation(record) ? kept.blocks : [];
-    const others = earlier.filter((entry) => entry.org !== block.org);
-    const same = earlier.find((entry) => entry.org === block.org);
-    if (same && same.sso === sso) return;
-    const blocks = [...others, { org: block.org, ...(sso ? { sso } : {}) }].slice(
+    if (earlier.some((entry) => entry.org === block.org)) return;
+    const blocks = [...earlier, { org: block.org, ...(sso ? { sso } : {}) }].slice(
       -FORGE_ORG_BLOCKS_MAX,
     );
     this.orgBlocks.set(host, { generation: generation(record), blocks });
