@@ -313,7 +313,8 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
   The answer is kept, since the sign-in list asks on every build: looked up again at once when the search path changes, checked again off the main thread once it is a minute old, and checked again at once each time Settings reads the sign-ins (`inf:forges:list`, `ForgeSignIns.lookForCli`), so a GitHub CLI installed since shows without a restart.
   `INFINITARY_GITHUB_CLI` stands in for it in dev and e2e only - a program's path, or `none` - and the e2e launcher sets `none`, so no test finds the one installed on the Mac it runs on.
 - **Choosing it** (`ForgeSignIns.signInWithCli`, `inf:forges:sign-in-cli`): one line under the GitHub code aside, and under the GitHub Enterprise key form, always shown (`GitHubCliLine`); nothing asks GitHub CLI until the click.
-  While GitHub CLI is not found (`ForgesView.githubCli` absent), its button is off and the line says "GitHub CLI is not installed. Install it from https://cli.github.com" (`forgeCliMissingText`).
+  While GitHub CLI is not found (`ForgesView.githubCli` absent), its button is off and the line says "GitHub CLI is not installed.
+  Install it from https://cli.github.com" (`forgeCliMissingText`).
   The core asks `gh auth token --hostname <host>` and the host who that is (`GET /user`), and keeps only a sign-in the host answers for.
   GitHub CLI holding no sign-in is `none`, a missing program `missing`, a 401 or 403 `refused`, no answer `unreachable`; Settings says each in `forgeCliProblemText`'s words, and `none` names the command that signs GitHub CLI in, `gh auth login --hostname <host>`.
 - **Its scopes**: the file keeps the scopes GitHub named for the sign-in (`X-OAuth-Scopes`), read again on each health read, so Check now sees a `gh auth refresh`.

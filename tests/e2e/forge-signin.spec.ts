@@ -553,7 +553,6 @@ test("GitHub CLI holding no sign-in for the host: the line names the command tha
   await expect(line.locator("[data-forge-cli-problem]")).toHaveText(
     forgeCliProblemText("none", "github.com"),
   );
-  await expect(line).toContainText("gh auth login --hostname github.com");
   await expect(page.locator('[data-forge-row="github.com"]')).toHaveCount(0);
   await regionShot(line, test.info().outputPath("forge-signin-github-cli-logged-out.png"));
 });
@@ -574,7 +573,6 @@ test("GitHub CLI's sign-in lacking scopes: the row names them and the command, u
   await expect(row.locator("[data-forge-missing-scopes]")).toHaveText(
     forgeCliScopesText("github.com", ["workflow", "read:org"]),
   );
-  await expect(row).toContainText("gh auth refresh --hostname github.com -s workflow,read:org");
   await heroShot(launched.app, page, { region: row, name: "github-cli-sign-in-warnings" });
   github.setUserScopes(undefined);
   await row

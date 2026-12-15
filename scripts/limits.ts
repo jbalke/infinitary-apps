@@ -58,6 +58,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // A person's hooks cross the connection with each prompt and their kept
   // copies travel in the personal set (docs/hooks.md); the list and each
   // copy stay inside one message and one set.
+  // A sign-in row travels in the forge view, which crosses the connection whole.
+  "src/shared/forges.ts": {
+    FORGE_ORG_BLOCKS_MAX: physical(
+      "the row names the four organizations GitHub named last; an earlier one is named again the next time GitHub refuses a read for it",
+    ),
+  },
   "src/shared/hooks.ts": {
     // The approved personal hooks plan caps a hook's time limit at 10 minutes.
     HOOK_TIMEOUT_MAX_SECONDS: {
