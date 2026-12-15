@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ Việc đăng nhập luôn do bạn thực hiện, nên thuyền phó sẽ mang 
 Xem [Dự án](/vi/projects/#your-github-gitlab-or-bitbucket-sign-in) để biết Infinitary dùng nó thế nào để clone một dự án và đề xuất các thay đổi của dự án.
 
 - **GitHub**: bạn nhập một mã trên trang của GitHub trong trình duyệt.
-  Nếu GitHub CLI có trên máy tính này và tổ chức của bạn chặn các ứng dụng như Infinitary, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
+  Nếu tổ chức của bạn chặn các ứng dụng như Infinitary, **Dùng GitHub CLI** sẽ dùng đăng nhập mà GitHub CLI đang giữ.
+  Nút này bị tắt cho đến khi GitHub CLI được cài từ [cli.github.com](https://cli.github.com); Infinitary sẽ tìm lại mỗi lần bạn mở Cài đặt.
+  Nếu GitHub CLI chưa đăng nhập, hãy chạy `gh auth login --hostname github.com`, rồi thử lại.
+  Nếu đăng nhập của nó thiếu một quyền mà Infinitary dùng, hàng GitHub sẽ nêu tên quyền đó kèm lệnh `gh auth refresh` để thêm quyền, rồi bấm **Kiểm tra ngay**.
+  Khi một tổ chức chặn đăng nhập GitHub của bạn, hàng đó nêu tên tổ chức: với đăng nhập một lần (SSO), **Cấp quyền trên GitHub** mở trang của GitHub để cho phép.
 - **GitLab**: bạn đăng nhập trong trình duyệt hoặc dán một khóa, trên gitlab.com hoặc trên máy chủ GitLab của riêng bạn.
 - **GitHub Enterprise**: bạn tạo một khóa trên máy chủ của riêng bạn và dán vào đây.
 - **Bitbucket**: bạn tạo một API token trên tài khoản Atlassian của mình và dán vào đây, cho bitbucket.org.

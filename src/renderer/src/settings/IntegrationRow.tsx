@@ -128,7 +128,6 @@ export function IntegrationRow({
   client,
   onClient,
   clientChecking = false,
-  way,
   signIn,
   open,
   busy,
@@ -148,9 +147,10 @@ export function IntegrationRow({
   onClient?: () => void;
   /** The row's return check asks Google again after its Google Cloud step. */
   clientChecking?: boolean;
-  /** The sign-in is GitHub CLI's: signed in again there, so the row offers Check now. */
-  way?: "cli" | undefined;
-  /** A code host's sign-in, whose warnings the row says while it still works. */
+  /**
+   * A code host's sign-in: GitHub CLI's is signed in again there, so the row
+   * offers Check now, and its warnings show while it still works.
+   */
   signIn?: ForgeSignInView | undefined;
   open: boolean;
   busy: boolean;
@@ -161,6 +161,7 @@ export function IntegrationRow({
   onRemove: () => void;
   onEditCommand?: ((trigger: HTMLButtonElement) => void) | undefined;
 }) {
+  const way = signIn?.way;
   const row = integrationRowView(integration, way);
   const menu = useRef<HTMLSpanElement>(null);
   return (
@@ -240,7 +241,7 @@ export function IntegrationRow({
           <Badge tone="ok">{row.badge}</Badge>
         )}
         <span className="fm-forges-sub">{integrationRowSub(integration, way, place)}</span>
-        {signIn && <ForgeRowWarnings host={signIn.host} signIn={signIn} />}
+        {signIn && <ForgeRowWarnings signIn={signIn} />}
       </span>
       <span className="fm-forges-action">
         {client && (

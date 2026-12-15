@@ -596,7 +596,6 @@ export function IntegrationsTab() {
                 ? () => beginSignIn(integration.kind)
                 : openSetup
           }
-          way={forge?.way}
           signIn={forge}
           clientChecking={client !== undefined && googleReturn.checking}
           open={open === integration.id}

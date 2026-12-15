@@ -31,10 +31,13 @@ import {
   commitIdentitySchema,
   connectionIdentityViewSchema,
   FORGE_HOST_NAME,
+  FORGE_ORG_BLOCKS_MAX,
   forgeBrowserSignInSchema,
   forgeCliSignInResultSchema,
   forgeKeySignInResultSchema,
   forgeKeySignInSchema,
+  forgeMissingScopesSchema,
+  forgeOrgBlockSchema,
   forgeServerViewSchema,
   forgeSignInStateSchema,
 } from "./forges";
@@ -104,20 +107,10 @@ export const computerForgesSchema = z.object({
       since: z.number().int().nonnegative(),
       /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */
       way: z.literal("cli").optional(),
-      /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-cli-scopes`). */
-      missingScopes: z.array(z.string().min(1).max(64)).max(8).optional(),
-      /** Organizations GitHub said keep this sign-in out, each with its single sign-on page when that is the reason. */
-      orgBlocks: z
-        .array(
-          z
-            .object({
-              org: z.string().min(1).max(39),
-              sso: z.string().url().max(2048).optional(),
-            })
-            .strict(),
-        )
-        .max(4)
-        .optional(),
+      /** The scopes the app asks for that its GitHub CLI's sign-in lacks (`github-sign-in-warnings`). */
+      missingScopes: forgeMissingScopesSchema.optional(),
+      /** Organizations GitHub said keep its sign-in out (`github-sign-in-warnings`). */
+      orgBlocks: z.array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional(),
       /** A host on the person's own server, or GitLab: its kind (`computer-forge-servers`). */
       server: forgeServerViewSchema.optional(),
       /** The public Application ID a GitLab browser sign-in used there; never a secret. */

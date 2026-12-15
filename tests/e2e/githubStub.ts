@@ -806,7 +806,8 @@ export async function startGitHubStub(
           else send(200, { ref: "refs/heads/topic", object: { sha: head } });
           return;
         }
-        const readFailure = method === "GET" && rest === "" && repoReadFailures.get(`${owner}/${name}`);
+        const readFailure =
+          method === "GET" && rest === "" && repoReadFailures.get(`${owner}/${name}`);
         if (readFailure) {
           send(readFailure.status, { message: readFailure.message }, readFailure.headers);
           return;

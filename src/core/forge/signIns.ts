@@ -21,6 +21,7 @@ import {
 import {
   type CommitIdentity,
   commitIdentitySchema,
+  FORGE_ORG_BLOCKS_MAX,
   type ForgeBrowserSignIn,
   type ForgeCliSignInResult,
   type ForgeKeySignIn,
@@ -32,6 +33,7 @@ import {
   type ForgesView,
   isForgeHostName,
 } from "@shared/forges";
+import type { ForgeOrgBlock } from "./forge";
 import {
   GITHUB_CLI_KEPT_MS,
   type GitHubCli,
@@ -39,7 +41,6 @@ import {
   isGitHubCliPath,
   missingGitHubScopes,
 } from "./githubCli";
-import type { ForgeOrgBlock } from "./forge";
 
 /**
  * The app's own sign-ins where projects live (git integration PR 1.2,
@@ -152,16 +153,13 @@ function generation(record: ForgeSignInRecord): string {
 }
 
 /** A sign-in through GitHub CLI that lacks a scope the app's own sign-in asks for names it. */
-function missingScopesOf(
-  record: ForgeSignInRecord | "unreadable" | undefined,
-): { missingScopes?: string[] } {
+function missingScopesOf(record: ForgeSignInRecord | "unreadable" | undefined): {
+  missingScopes?: string[];
+} {
   if (!record || record === "unreadable" || record.way !== "cli") return {};
   const missing = missingGitHubScopes(record.scopes);
   return missing.length > 0 ? { missingScopes: missing } : {};
 }
-
-/** The organizations a row names at most: the latest ones GitHub named. */
-const MAX_ORG_BLOCKS = 4;
 
 /** An https page on the host itself, as GitHub's single sign-on page is. */
 function isPageOn(address: string, host: string): boolean {
@@ -895,10 +893,19 @@ export class ForgeSignIns {
     const others = earlier.filter((entry) => entry.org !== block.org);
     const same = earlier.find((entry) => entry.org === block.org);
     if (same && same.sso === sso) return;
-    const blocks = [...others, { org: block.org, ...(sso ? { sso } : {}) }].slice(-MAX_ORG_BLOCKS);
+    const blocks = [...others, { org: block.org, ...(sso ? { sso } : {}) }].slice(
+      -FORGE_ORG_BLOCKS_MAX,
+    );
     this.orgBlocks.set(host, { generation: generation(record), blocks });
-    this.log(`${host}: GitHub said ${block.org} keeps this sign-in out${sso ? " until single sign-on authorizes it" : ""}`);
+    this.log(
+      `${host}: GitHub said ${block.org} keeps this sign-in out${sso ? " until single sign-on authorizes it" : ""}`,
+    );
     this.pushView();
+  }
+
+  /** An organization GitHub said keeps this host's sign-in out, as the row names it. */
+  orgBlockOf(host: string, org: string): ForgeOrgBlock | undefined {
+    return this.orgBlocksOf(host, this.usable(host)).orgBlocks?.find((entry) => entry.org === org);
   }
 
   private orgBlocksOf(
@@ -1082,7 +1089,8 @@ export class ForgeSignIns {
       // A `gh auth refresh` that added scopes clears the row's warning on Check now.
       if (reading.login !== now.login || !sameScopes(scopes, now.scopes)) {
         this.identify(host, { ...now, scopes }, reading.login);
-        this.pushView();
+        // A changed login is pushed with its health change; scopes alone are not.
+        if (reading.login === now.login) this.pushView();
       }
       return { next: { state: "ok", login: reading.login }, answer };
     }

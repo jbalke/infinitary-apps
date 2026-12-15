@@ -1306,7 +1306,12 @@ describe("a sign-in through GitHub CLI", () => {
   it("warns of the scopes GitHub CLI's sign-in lacks until Check now finds them, and checks none for a token that reports none", async () => {
     let scopes: string[] | undefined = ["repo", "admin:org"];
     const h = cliHarness({
-      whoAmI: async () => ({ state: "ok", login: "octo", status: 200, ...(scopes ? { scopes } : {}) }),
+      whoAmI: async () => ({
+        state: "ok",
+        login: "octo",
+        status: 200,
+        ...(scopes ? { scopes } : {}),
+      }),
     });
     const signIns = h.service();
     await signIns.signInWithCli("github.com");
@@ -1330,8 +1335,14 @@ describe("a sign-in through GitHub CLI", () => {
     await signIns.signInWithCli("github.com");
     const sso = "https://github.com/orgs/acme/sso?authorization_request=A1";
     signIns.orgBlocked("github.com", { org: "acme", sso });
-    signIns.orgBlocked("github.com", { org: "globex", sso: "https://evil.example/orgs/globex/sso" });
-    expect(h.pushed.at(-1)?.signIns[0]?.orgBlocks).toEqual([{ org: "acme", sso }, { org: "globex" }]);
+    signIns.orgBlocked("github.com", {
+      org: "globex",
+      sso: "https://evil.example/orgs/globex/sso",
+    });
+    expect(h.pushed.at(-1)?.signIns[0]?.orgBlocks).toEqual([
+      { org: "acme", sso },
+      { org: "globex" },
+    ]);
     await signIns.signInWithCli("github.com");
     expect(signIns.view().signIns[0]?.orgBlocks).toBeUndefined();
   });

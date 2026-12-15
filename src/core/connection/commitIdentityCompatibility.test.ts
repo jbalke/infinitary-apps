@@ -73,7 +73,9 @@ it("leaves a GitHub sign-in's missing scopes and organization blocks out for a v
       {
         ...row,
         missingScopes: ["workflow"],
-        orgBlocks: [{ org: "acme", sso: "https://github.com/orgs/acme/sso?authorization_request=A1" }],
+        orgBlocks: [
+          { org: "acme", sso: "https://github.com/orgs/acme/sso?authorization_request=A1" },
+        ],
       },
     ],
     hosts: [{ host: "github.com", name: "GitHub" }],

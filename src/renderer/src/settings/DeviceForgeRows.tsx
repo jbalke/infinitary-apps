@@ -24,9 +24,9 @@ import { SignInNeedsUpdate } from "./DeviceSignIns";
 import { deviceSignInWaitLine } from "./DeviceSignInWait";
 import { DEVICE_FORGE_WORDS } from "./deviceForgeWords";
 import { ForgeBrowserAside } from "./ForgeBrowserAside";
+import { ForgeRowWarnings } from "./ForgeRowWarnings";
 import { forgeChipRank, forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { landOnForge } from "./forgeLanding";
-import { ForgeRowWarnings } from "./ForgeRowWarnings";
 import { GitHubCliLine } from "./GitHubCliLine";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
@@ -457,7 +457,7 @@ function DeviceForgeRowLine({
           <span className="fm-forges-sub" ref={notSignedIn ? lineFit.ref : undefined}>
             {view.line}
           </span>
-          {row.signIn && <ForgeRowWarnings host={row.host} signIn={row.signIn} />}
+          {row.signIn && <ForgeRowWarnings signIn={row.signIn} />}
         </span>
         <span className="fm-forges-action">
           {cli && view.reauth && (

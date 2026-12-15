@@ -5,7 +5,7 @@ source:
   "#where-integrations-live":
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
-    "b04272ea2607adcb"
+    "66e267627b2c7b36"
   "#google-gmail-calendar-drive-docs-and-sheets":
     "c18e5e1e9d926033"
   "#mcp-servers":
@@ -72,7 +72,11 @@ description: 連結 GitHub、GitLab、Bitbucket、Google 和 MCP 伺服器，讓
 Infinitary 如何用它來複製專案、提出變更，請看 [專案](/zh-hant/projects/#your-github-gitlab-or-bitbucket-sign-in)。
 
 - **GitHub**：在瀏覽器裡的 GitHub 頁面輸入一組代碼。
-  如果這台電腦上有 GitHub CLI，而你的組織封鎖了 Infinitary 這類應用程式，**使用 GitHub CLI** 會沿用 GitHub CLI 已有的登入。
+  如果你的組織封鎖了 Infinitary 這類應用程式，**使用 GitHub CLI** 會沿用 GitHub CLI 已有的登入。
+  在從 [cli.github.com](https://cli.github.com) 安裝 GitHub CLI 之前，這個按鈕會保持關閉；每次打開設定時，Infinitary 都會重新尋找 GitHub CLI。
+  如果 GitHub CLI 尚未登入，請執行 `gh auth login --hostname github.com`，然後再試一次。
+  如果它的登入缺少 Infinitary 使用的某項權限，GitHub 那一列會寫出這項權限，以及加入它的 `gh auth refresh` 指令，接著按 **立即檢查**。
+  當某個組織把你的 GitHub 登入擋在外面時，那一列會寫出該組織：若是單一登入（SSO），**在 GitHub 上授權** 會打開 GitHub 的頁面來允許它。
 - **GitLab**：在瀏覽器裡登入，或貼上一把金鑰，gitlab.com 或你自己的 GitLab 伺服器都可以。
 - **GitHub Enterprise**：在你自己的伺服器上產生一把金鑰，貼到這裡。
 - **Bitbucket**：在你的 Atlassian 帳號產生一個 API token，貼到這裡，用於 bitbucket.org。

@@ -59,7 +59,8 @@ export function missingGitHubScopes(held: readonly string[]): string[] {
   if (held.length === 0) return [];
   return GITHUB_OAUTH_SCOPES.split(" ").filter(
     (scope) =>
-      !held.includes(scope) && !(COVERING_SCOPES[scope] ?? []).some((wider) => held.includes(wider)),
+      !held.includes(scope) &&
+      !(COVERING_SCOPES[scope] ?? []).some((wider) => held.includes(wider)),
   );
 }
 

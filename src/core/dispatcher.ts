@@ -499,22 +499,24 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
             );
           // git says only "not found"; GitHub's API says whether an organization keeps the sign-in out.
           if (where.kind === "github" && where.host && where.owner && where.name) {
-            const org = await services
-              .accountForge(where.host)
+            const host = where.host;
+            const block = await services
+              .accountForge(host)
               .findProject?.(`${where.owner}/${where.name}`)
               .then(
                 () => undefined,
+                // The sign-in service kept the block with only a single sign-on page it trusts.
                 (failure: unknown) =>
-                  failure instanceof ForgeOrgBlocked ? failure.block.org : undefined,
+                  failure instanceof ForgeOrgBlocked
+                    ? services.forges.orgBlockOf(host, failure.block.org)
+                    : undefined,
               );
-            // The sign-in service kept the block with only a single sign-on page it trusts.
-            const block = services.forges
-              .view()
-              .signIns.find((row) => row.host === where.host)
-              ?.orgBlocks?.find((entry) => entry.org === org);
             if (block)
               throw new Error(
-                forgeOrgBlockText(block, { cli: services.forges.wayOf(where.host) === "cli", at: true }),
+                forgeOrgBlockText(block, {
+                  cli: services.forges.wayOf(where.host) === "cli",
+                  at: true,
+                }),
               );
           }
         }

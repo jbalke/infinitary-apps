@@ -36,6 +36,21 @@ import * as m from "./i18n/messages.generated.ts";
 export const forgeSignInStateSchema = z.enum(["ok", "needs_reauth", "unavailable", "unknown"]);
 export type ForgeSignInState = z.infer<typeof forgeSignInStateSchema>;
 
+/** The scopes the app asks for that a sign-in through GitHub CLI lacks. */
+export const forgeMissingScopesSchema = z.array(z.string().min(1).max(64)).max(8);
+
+/** The organizations a row names at most: the latest ones GitHub named. */
+export const FORGE_ORG_BLOCKS_MAX = 4;
+
+/** An organization GitHub said keeps a sign-in out, with its single sign-on page when that is the reason. */
+export const forgeOrgBlockSchema = z
+  .object({
+    org: z.string().min(1).max(39),
+    sso: z.string().url().max(2048).optional(),
+  })
+  .strict();
+export type ForgeOrgBlockView = z.infer<typeof forgeOrgBlockSchema>;
+
 /**
  * A kind of host the person runs on their own server, which the app signs
  * in to with a key the person makes there rather than a code: GitHub
@@ -93,19 +108,9 @@ export const forgeSignInViewSchema = z
     /** The sign-in is GitHub CLI's, asked each time it is needed; absent for the app's own. */
     way: z.enum(["cli"]).optional(),
     /** The scopes the app asks for that GitHub CLI's sign-in lacks; absent when it lacks none or reports none. */
-    missingScopes: z.array(z.string().min(1).max(64)).max(8).optional(),
+    missingScopes: forgeMissingScopesSchema.optional(),
     /** Organizations GitHub said keep this sign-in out, each with its single sign-on page when that is the reason. */
-    orgBlocks: z
-      .array(
-        z
-          .object({
-            org: z.string().min(1).max(39),
-            sso: z.string().url().max(2048).optional(),
-          })
-          .strict(),
-      )
-      .max(4)
-      .optional(),
+    orgBlocks: z.array(forgeOrgBlockSchema).max(FORGE_ORG_BLOCKS_MAX).optional(),
   })
   .strict();
 export type ForgeSignInView = z.infer<typeof forgeSignInViewSchema>;
@@ -409,7 +414,7 @@ export function forgeCliScopesText(host: string, missing: readonly string[]): st
  * where the app's own does not.
  */
 export function forgeOrgBlockText(
-  block: { org: string; sso?: string | undefined },
+  block: ForgeOrgBlockView,
   options: { cli: boolean; at?: boolean },
 ): string {
   if (block.sso)

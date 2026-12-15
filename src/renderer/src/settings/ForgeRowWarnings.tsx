@@ -1,4 +1,4 @@
-import { forgeCliScopesText, forgeOrgBlockText } from "@shared/forges";
+import { type ForgeSignInView, forgeCliScopesText, forgeOrgBlockText } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { Button } from "../design";
 
@@ -9,16 +9,11 @@ import { Button } from "../design";
  * GitHub's single sign-on page where that is the reason.
  */
 export function ForgeRowWarnings({
-  host,
   signIn,
 }: {
-  host: string;
-  signIn: {
-    way?: "cli" | undefined;
-    missingScopes?: string[] | undefined;
-    orgBlocks?: { org: string; sso?: string | undefined }[] | undefined;
-  };
+  signIn: Pick<ForgeSignInView, "host" | "way" | "missingScopes" | "orgBlocks">;
 }) {
+  const host = signIn.host;
   const scopes = signIn.missingScopes ?? [];
   const blocks = signIn.orgBlocks ?? [];
   if (scopes.length === 0 && blocks.length === 0) return null;

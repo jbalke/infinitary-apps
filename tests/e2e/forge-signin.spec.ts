@@ -537,8 +537,7 @@ test("GitHub CLI not installed: its line under the code is off and says where to
   await expect(line).toContainText(forgeCliMissingText());
   const use = line.getByRole("button", { name: FORGE_CLI_WORDS.use });
   await expect(use).toHaveAttribute("aria-disabled", "true");
-  await use.focus();
-  await page.keyboard.press("Enter");
+  await pressKey(use, "Enter");
   await expect(line.locator("[data-forge-cli-problem]")).toBeEmpty();
   await regionShot(line, test.info().outputPath("forge-signin-github-cli-missing.png"));
 });
@@ -578,7 +577,9 @@ test("GitHub CLI's sign-in lacking scopes: the row names them and the command, u
   await expect(row).toContainText("gh auth refresh --hostname github.com -s workflow,read:org");
   await heroShot(launched.app, page, { region: row, name: "github-cli-sign-in-warnings" });
   github.setUserScopes(undefined);
-  await row.getByRole("button", { name: m.settingsIntegrationsActionsLabel({ name: "GitHub" }) }).click();
+  await row
+    .getByRole("button", { name: m.settingsIntegrationsActionsLabel({ name: "GitHub" }) })
+    .click();
   await page.getByRole("menuitem", { name: m.settingsIntegrationsCheckNow() }).click();
   await expect(row.locator("[data-forge-warnings]")).toHaveCount(0);
   await expect(row).toHaveAttribute("data-forge-state", "ok");
